@@ -3,13 +3,7 @@ title: "Estimación"
 lang: "es-co"
 ---
 
-## Conceptos iniciales
-
-
-
-
-Iniciamos por los conceptos que son fundamentales para entender la estimación en inferencia estadística. Estos conceptos ayudan a diferenciar entre la población y la muestra, así como a identificar las características numéricas que se desea estimar. 
-
+## Contexto
 
 
 ### Población
@@ -52,6 +46,16 @@ como ya se vio  Una muestra puede ser aleatoria, estratificada o por convenienci
 
 
 Y esto no aplica solamente para métodos cuantitativos. En general, la información recolectada será representativa solamente con un buen diseño muestral. Incluso en un estudio cualitativo. 
+
+
+
+
+## Conceptos iniciales
+
+
+
+
+Iniciamos por los conceptos que son fundamentales para entender la estimación en inferencia estadística. Estos conceptos ayudan a diferenciar entre la población y la muestra, así como a identificar las características numéricas que se desea estimar. 
 
 
 
@@ -291,7 +295,7 @@ Imaginemos que estoy hablando de discrimionación en procesos penales, tengo un 
 Este razonamiento que nos permite enfrentar una hipótesis a un cálculo con los datos y establecer conexiones que me permiten demostrarlas es el principio actual del conocimiento científico. En ciencias de la salud, ciencias económicas, sociales, humanas, el razonamiento de conectar hipótesis con parámetros y estimadores es el estandar metodológico de investigacioń. 
 
 
-Pero hay malas noticias. El caracter matemático de los intervalos de confianza tiene un detalle que es neceario estudiar antes de continuar. Debido a sus características matemáticas, los parámetros no son fáciles de localizar. Pueden estar en cuanquier parte de la recra numérica, sí, literalmente en cualquier parte. Aunque no parezca, la probabilidad de que el parámetro se encuentre muy lejos del estimador puede ser muy baja, pero nunca es cero. esto significa que si yo quiero estar 100% seguro de que mi intervalo cubre mi estaimador, debo tener un intervalo gigante, que puede llegar a infinito. Esto no resulta útil. 
+Pero hay malas noticias. El caracter matemático de los intervalos de confianza tiene un detalle que es neceario estudiar antes de continuar. Debido a sus características matemáticas, los parámetros no son fáciles de localizar. Pueden estar en cuanquier parte de la recra numérica: literalmente en cualquier parte. Aunque no parezca, la probabilidad de que el parámetro se encuentre muy lejos del estimador puede ser muy baja, pero nunca es cero. esto significa que si yo quiero estar 100% seguro de que mi intervalo cubre mi estaimador, debo tener un intervalo gigante, que puede llegar a infinito. Esto no resulta útil. 
 
 
 Por esta razón, los intervalos de confianza no se calculan con una certeza del 100%. Las fórmulas matemáticas desarrolladas por los expertos y también las herramientas computacionales, han permitido construir intervalos de confianza que, con un un porcentaje de certeza menor al 100%, cubren el parámetro. Estos intervalos pueden tener 90%, 95% incluso 99% de confianza. El estándar en ciancias sociales es 95%. 

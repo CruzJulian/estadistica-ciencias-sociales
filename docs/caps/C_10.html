@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>11&nbsp; Descriptivos univariados – Estadística para Ciencias Sociales</title>
+<title>11&nbsp; Variables numéricas – Estadística para Ciencias Sociales</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -71,6 +71,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -84,7 +113,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../caps/C_05.html">Estadística inferencial</a></li><li class="breadcrumb-item"><a href="../caps/C_10.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Descriptivos univariados</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../caps/C_09.html">Estadística univariada</a></li><li class="breadcrumb-item"><a href="../caps/C_10.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Variables numéricas</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -180,31 +209,47 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../caps/C_08.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Tamaño muestral</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Pruebas de hipótesis</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Estadística univariada</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../caps/C_09.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Pruebas de hipótesis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Variables categóricas</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../caps/C_10.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Descriptivos univariados</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Variables numéricas</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Estadística bivariada</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../caps/C_11.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Inferencia univariada</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../caps/C_12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Análisis correlacional</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Análisis correlacional</span></span></a>
   </div>
 </li>
       </ul>
@@ -219,31 +264,40 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Tabla de contenidos</h2>
    
   <ul>
-  <li><a href="#medidas-de-frecuencia" id="toc-medidas-de-frecuencia" class="nav-link active" data-scroll-target="#medidas-de-frecuencia"><span class="header-section-number">11.1</span> Medidas de frecuencia</a>
+  <li><a href="#medidas-de-tendencia-central" id="toc-medidas-de-tendencia-central" class="nav-link active" data-scroll-target="#medidas-de-tendencia-central"><span class="header-section-number">11.1</span> Medidas de tendencia central</a>
   <ul class="collapse">
-  <li><a href="#frecuencia" id="toc-frecuencia" class="nav-link" data-scroll-target="#frecuencia"><span class="header-section-number">11.1.1</span> Frecuencia</a></li>
-  <li><a href="#proporción" id="toc-proporción" class="nav-link" data-scroll-target="#proporción"><span class="header-section-number">11.1.2</span> Proporción</a></li>
+  <li><a href="#media-aritmética" id="toc-media-aritmética" class="nav-link" data-scroll-target="#media-aritmética"><span class="header-section-number">11.1.1</span> Media aritmética</a></li>
+  <li><a href="#mediana" id="toc-mediana" class="nav-link" data-scroll-target="#mediana"><span class="header-section-number">11.1.2</span> Mediana</a></li>
   <li><a href="#moda" id="toc-moda" class="nav-link" data-scroll-target="#moda"><span class="header-section-number">11.1.3</span> Moda</a></li>
-  <li><a href="#nota-sobre-variables-continuas" id="toc-nota-sobre-variables-continuas" class="nav-link" data-scroll-target="#nota-sobre-variables-continuas"><span class="header-section-number">11.1.4</span> Nota sobre variables continuas</a></li>
   </ul></li>
-  <li><a href="#medidas-de-tendencia-central" id="toc-medidas-de-tendencia-central" class="nav-link" data-scroll-target="#medidas-de-tendencia-central"><span class="header-section-number">11.2</span> Medidas de tendencia central</a>
+  <li><a href="#medidas-de-localización" id="toc-medidas-de-localización" class="nav-link" data-scroll-target="#medidas-de-localización"><span class="header-section-number">11.2</span> Medidas de localización</a>
   <ul class="collapse">
-  <li><a href="#media-aritmética" id="toc-media-aritmética" class="nav-link" data-scroll-target="#media-aritmética"><span class="header-section-number">11.2.1</span> Media aritmética</a></li>
-  <li><a href="#mediana" id="toc-mediana" class="nav-link" data-scroll-target="#mediana"><span class="header-section-number">11.2.2</span> Mediana</a></li>
+  <li><a href="#mínimo-y-máximo" id="toc-mínimo-y-máximo" class="nav-link" data-scroll-target="#mínimo-y-máximo"><span class="header-section-number">11.2.1</span> Mínimo y máximo</a></li>
+  <li><a href="#cuantiles" id="toc-cuantiles" class="nav-link" data-scroll-target="#cuantiles"><span class="header-section-number">11.2.2</span> Cuantiles</a></li>
+  <li><a href="#percentiles" id="toc-percentiles" class="nav-link" data-scroll-target="#percentiles"><span class="header-section-number">11.2.3</span> Percentiles</a></li>
+  <li><a href="#cuartiles" id="toc-cuartiles" class="nav-link" data-scroll-target="#cuartiles"><span class="header-section-number">11.2.4</span> Cuartiles</a></li>
   </ul></li>
-  <li><a href="#medidas-de-localización" id="toc-medidas-de-localización" class="nav-link" data-scroll-target="#medidas-de-localización"><span class="header-section-number">11.3</span> Medidas de localización</a>
+  <li><a href="#medidas-de-dispersión" id="toc-medidas-de-dispersión" class="nav-link" data-scroll-target="#medidas-de-dispersión"><span class="header-section-number">11.3</span> Medidas de dispersión</a>
   <ul class="collapse">
-  <li><a href="#mínimo-y-máximo" id="toc-mínimo-y-máximo" class="nav-link" data-scroll-target="#mínimo-y-máximo"><span class="header-section-number">11.3.1</span> Mínimo y máximo</a></li>
-  <li><a href="#cuantiles" id="toc-cuantiles" class="nav-link" data-scroll-target="#cuantiles"><span class="header-section-number">11.3.2</span> Cuantiles</a></li>
-  <li><a href="#percentiles" id="toc-percentiles" class="nav-link" data-scroll-target="#percentiles"><span class="header-section-number">11.3.3</span> Percentiles</a></li>
-  <li><a href="#cuartiles" id="toc-cuartiles" class="nav-link" data-scroll-target="#cuartiles"><span class="header-section-number">11.3.4</span> Cuartiles</a></li>
+  <li><a href="#varianza" id="toc-varianza" class="nav-link" data-scroll-target="#varianza"><span class="header-section-number">11.3.1</span> Varianza</a></li>
+  <li><a href="#desviación-estandar" id="toc-desviación-estandar" class="nav-link" data-scroll-target="#desviación-estandar"><span class="header-section-number">11.3.2</span> Desviación estandar</a></li>
+  <li><a href="#rango-intercuartílico-iqr" id="toc-rango-intercuartílico-iqr" class="nav-link" data-scroll-target="#rango-intercuartílico-iqr"><span class="header-section-number">11.3.3</span> Rango intercuartílico (IQR)</a></li>
+  <li><a href="#rango" id="toc-rango" class="nav-link" data-scroll-target="#rango"><span class="header-section-number">11.3.4</span> Rango</a></li>
   </ul></li>
-  <li><a href="#medidas-de-dispersión" id="toc-medidas-de-dispersión" class="nav-link" data-scroll-target="#medidas-de-dispersión"><span class="header-section-number">11.4</span> Medidas de dispersión</a>
+  <li><a href="#intervalos-de-confianza" id="toc-intervalos-de-confianza" class="nav-link" data-scroll-target="#intervalos-de-confianza"><span class="header-section-number">11.4</span> Intervalos de confianza</a>
   <ul class="collapse">
-  <li><a href="#varianza" id="toc-varianza" class="nav-link" data-scroll-target="#varianza"><span class="header-section-number">11.4.1</span> Varianza</a></li>
-  <li><a href="#desviación-estandar" id="toc-desviación-estandar" class="nav-link" data-scroll-target="#desviación-estandar"><span class="header-section-number">11.4.2</span> Desviación estandar</a></li>
-  <li><a href="#rango-intercuartílico-iqr" id="toc-rango-intercuartílico-iqr" class="nav-link" data-scroll-target="#rango-intercuartílico-iqr"><span class="header-section-number">11.4.3</span> Rango intercuartílico (IQR)</a></li>
-  <li><a href="#rango" id="toc-rango" class="nav-link" data-scroll-target="#rango"><span class="header-section-number">11.4.4</span> Rango</a></li>
+  <li><a href="#intervalo-de-confianza-para-la-media" id="toc-intervalo-de-confianza-para-la-media" class="nav-link" data-scroll-target="#intervalo-de-confianza-para-la-media"><span class="header-section-number">11.4.1</span> Intervalo de confianza para la media</a></li>
+  <li><a href="#intervalo-de-confianza-para-la-varianza" id="toc-intervalo-de-confianza-para-la-varianza" class="nav-link" data-scroll-target="#intervalo-de-confianza-para-la-varianza"><span class="header-section-number">11.4.2</span> Intervalo de confianza para la varianza</a></li>
+  </ul></li>
+  <li><a href="#pruebas-de-hipótesis" id="toc-pruebas-de-hipótesis" class="nav-link" data-scroll-target="#pruebas-de-hipótesis"><span class="header-section-number">11.5</span> Pruebas de hipótesis</a>
+  <ul class="collapse">
+  <li><a href="#test-t-de-student-para-una-muestra" id="toc-test-t-de-student-para-una-muestra" class="nav-link" data-scroll-target="#test-t-de-student-para-una-muestra"><span class="header-section-number">11.5.1</span> Test t de Student para una muestra</a></li>
+  <li><a href="#test-de-signos-para-una-muestra" id="toc-test-de-signos-para-una-muestra" class="nav-link" data-scroll-target="#test-de-signos-para-una-muestra"><span class="header-section-number">11.5.2</span> Test de signos para una muestra</a></li>
+  <li><a href="#test-t-de-student-para-dos-muestras-independientes" id="toc-test-t-de-student-para-dos-muestras-independientes" class="nav-link" data-scroll-target="#test-t-de-student-para-dos-muestras-independientes"><span class="header-section-number">11.5.3</span> Test t de Student para dos muestras independientes</a></li>
+  <li><a href="#test-wilcoxon---mann---whitney" id="toc-test-wilcoxon---mann---whitney" class="nav-link" data-scroll-target="#test-wilcoxon---mann---whitney"><span class="header-section-number">11.5.4</span> Test Wilcoxon - Mann - Whitney</a></li>
+  <li><a href="#test-t-de-student-para-dos-muestras-pareadas" id="toc-test-t-de-student-para-dos-muestras-pareadas" class="nav-link" data-scroll-target="#test-t-de-student-para-dos-muestras-pareadas"><span class="header-section-number">11.5.5</span> Test t de Student para dos muestras pareadas</a></li>
+  <li><a href="#pruebas-de-permutaciones-para-la-media" id="toc-pruebas-de-permutaciones-para-la-media" class="nav-link" data-scroll-target="#pruebas-de-permutaciones-para-la-media"><span class="header-section-number">11.5.6</span> Pruebas de permutaciones para la media</a></li>
+  <li><a href="#pruebas-de-permutaciones-otra" id="toc-pruebas-de-permutaciones-otra" class="nav-link" data-scroll-target="#pruebas-de-permutaciones-otra"><span class="header-section-number">11.5.7</span> Pruebas de permutaciones otra</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -251,9 +305,9 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../caps/C_05.html">Estadística inferencial</a></li><li class="breadcrumb-item"><a href="../caps/C_10.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Descriptivos univariados</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../caps/C_09.html">Estadística univariada</a></li><li class="breadcrumb-item"><a href="../caps/C_10.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Variables numéricas</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Descriptivos univariados</span></h1>
+<h1 class="title"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Variables numéricas</span></h1>
 </div>
 
 
@@ -270,76 +324,190 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>NA</p>
-<section id="medidas-de-frecuencia" class="level2" data-number="11.1">
-<h2 data-number="11.1" class="anchored" data-anchor-id="medidas-de-frecuencia"><span class="header-section-number">11.1</span> Medidas de frecuencia</h2>
-<p>NA</p>
-<section id="frecuencia" class="level3" data-number="11.1.1">
-<h3 data-number="11.1.1" class="anchored" data-anchor-id="frecuencia"><span class="header-section-number">11.1.1</span> Frecuencia</h3>
+<section id="medidas-de-tendencia-central" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="medidas-de-tendencia-central"><span class="header-section-number">11.1</span> Medidas de tendencia central</h2>
+<section id="media-aritmética" class="level3" data-number="11.1.1">
+<h3 data-number="11.1.1" class="anchored" data-anchor-id="media-aritmética"><span class="header-section-number">11.1.1</span> Media aritmética</h3>
 <p>NA</p>
 </section>
-<section id="proporción" class="level3" data-number="11.1.2">
-<h3 data-number="11.1.2" class="anchored" data-anchor-id="proporción"><span class="header-section-number">11.1.2</span> Proporción</h3>
-<p>NA</p>
-</section>
-<section id="moda" class="level3" data-number="11.1.3">
-<h3 data-number="11.1.3" class="anchored" data-anchor-id="moda"><span class="header-section-number">11.1.3</span> Moda</h3>
-<p>NA</p>
-</section>
-<section id="nota-sobre-variables-continuas" class="level3" data-number="11.1.4">
-<h3 data-number="11.1.4" class="anchored" data-anchor-id="nota-sobre-variables-continuas"><span class="header-section-number">11.1.4</span> Nota sobre variables continuas</h3>
-<p>NA</p>
-</section>
-</section>
-<section id="medidas-de-tendencia-central" class="level2" data-number="11.2">
-<h2 data-number="11.2" class="anchored" data-anchor-id="medidas-de-tendencia-central"><span class="header-section-number">11.2</span> Medidas de tendencia central</h2>
-<section id="media-aritmética" class="level3" data-number="11.2.1">
-<h3 data-number="11.2.1" class="anchored" data-anchor-id="media-aritmética"><span class="header-section-number">11.2.1</span> Media aritmética</h3>
-<p>NA</p>
-</section>
-<section id="mediana" class="level3" data-number="11.2.2">
-<h3 data-number="11.2.2" class="anchored" data-anchor-id="mediana"><span class="header-section-number">11.2.2</span> Mediana</h3>
+<section id="mediana" class="level3" data-number="11.1.2">
+<h3 data-number="11.1.2" class="anchored" data-anchor-id="mediana"><span class="header-section-number">11.1.2</span> Mediana</h3>
 <p>NA</p>
 <p>Media armónica</p>
 <p>Media geométrica</p>
 <p>Comparación de las medidas</p>
 </section>
+<section id="moda" class="level3" data-number="11.1.3">
+<h3 data-number="11.1.3" class="anchored" data-anchor-id="moda"><span class="header-section-number">11.1.3</span> Moda</h3>
+<p>La moda en variables numéricas es el valor donde la densidad es máxima</p>
+<p>La moda tiene aplicaciones limitadas en variables continuas, como el ingreso o la altura, ya que estas tienden a no repetir valores exactos, casi siempre están llenas de valores con frecuencias cercanas a cero.</p>
 </section>
-<section id="medidas-de-localización" class="level2" data-number="11.3">
-<h2 data-number="11.3" class="anchored" data-anchor-id="medidas-de-localización"><span class="header-section-number">11.3</span> Medidas de localización</h2>
-<section id="mínimo-y-máximo" class="level3" data-number="11.3.1">
-<h3 data-number="11.3.1" class="anchored" data-anchor-id="mínimo-y-máximo"><span class="header-section-number">11.3.1</span> Mínimo y máximo</h3>
+</section>
+<section id="medidas-de-localización" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="medidas-de-localización"><span class="header-section-number">11.2</span> Medidas de localización</h2>
+<section id="mínimo-y-máximo" class="level3" data-number="11.2.1">
+<h3 data-number="11.2.1" class="anchored" data-anchor-id="mínimo-y-máximo"><span class="header-section-number">11.2.1</span> Mínimo y máximo</h3>
 <p>NA</p>
 </section>
-<section id="cuantiles" class="level3" data-number="11.3.2">
-<h3 data-number="11.3.2" class="anchored" data-anchor-id="cuantiles"><span class="header-section-number">11.3.2</span> Cuantiles</h3>
+<section id="cuantiles" class="level3" data-number="11.2.2">
+<h3 data-number="11.2.2" class="anchored" data-anchor-id="cuantiles"><span class="header-section-number">11.2.2</span> Cuantiles</h3>
 <p>NA</p>
 </section>
-<section id="percentiles" class="level3" data-number="11.3.3">
-<h3 data-number="11.3.3" class="anchored" data-anchor-id="percentiles"><span class="header-section-number">11.3.3</span> Percentiles</h3>
+<section id="percentiles" class="level3" data-number="11.2.3">
+<h3 data-number="11.2.3" class="anchored" data-anchor-id="percentiles"><span class="header-section-number">11.2.3</span> Percentiles</h3>
 <p>NA</p>
 </section>
-<section id="cuartiles" class="level3" data-number="11.3.4">
-<h3 data-number="11.3.4" class="anchored" data-anchor-id="cuartiles"><span class="header-section-number">11.3.4</span> Cuartiles</h3>
+<section id="cuartiles" class="level3" data-number="11.2.4">
+<h3 data-number="11.2.4" class="anchored" data-anchor-id="cuartiles"><span class="header-section-number">11.2.4</span> Cuartiles</h3>
 <p>NA</p>
 </section>
 </section>
-<section id="medidas-de-dispersión" class="level2" data-number="11.4">
-<h2 data-number="11.4" class="anchored" data-anchor-id="medidas-de-dispersión"><span class="header-section-number">11.4</span> Medidas de dispersión</h2>
-<section id="varianza" class="level3" data-number="11.4.1">
-<h3 data-number="11.4.1" class="anchored" data-anchor-id="varianza"><span class="header-section-number">11.4.1</span> Varianza</h3>
+<section id="medidas-de-dispersión" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="medidas-de-dispersión"><span class="header-section-number">11.3</span> Medidas de dispersión</h2>
+<section id="varianza" class="level3" data-number="11.3.1">
+<h3 data-number="11.3.1" class="anchored" data-anchor-id="varianza"><span class="header-section-number">11.3.1</span> Varianza</h3>
 <p>NA</p>
 </section>
-<section id="desviación-estandar" class="level3" data-number="11.4.2">
-<h3 data-number="11.4.2" class="anchored" data-anchor-id="desviación-estandar"><span class="header-section-number">11.4.2</span> Desviación estandar</h3>
+<section id="desviación-estandar" class="level3" data-number="11.3.2">
+<h3 data-number="11.3.2" class="anchored" data-anchor-id="desviación-estandar"><span class="header-section-number">11.3.2</span> Desviación estandar</h3>
 <p>NA</p>
 </section>
-<section id="rango-intercuartílico-iqr" class="level3" data-number="11.4.3">
-<h3 data-number="11.4.3" class="anchored" data-anchor-id="rango-intercuartílico-iqr"><span class="header-section-number">11.4.3</span> Rango intercuartílico (IQR)</h3>
+<section id="rango-intercuartílico-iqr" class="level3" data-number="11.3.3">
+<h3 data-number="11.3.3" class="anchored" data-anchor-id="rango-intercuartílico-iqr"><span class="header-section-number">11.3.3</span> Rango intercuartílico (IQR)</h3>
 <p>NA</p>
 </section>
-<section id="rango" class="level3" data-number="11.4.4">
-<h3 data-number="11.4.4" class="anchored" data-anchor-id="rango"><span class="header-section-number">11.4.4</span> Rango</h3>
+<section id="rango" class="level3" data-number="11.3.4">
+<h3 data-number="11.3.4" class="anchored" data-anchor-id="rango"><span class="header-section-number">11.3.4</span> Rango</h3>
+<p>NA</p>
+</section>
+</section>
+<section id="intervalos-de-confianza" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="intervalos-de-confianza"><span class="header-section-number">11.4</span> Intervalos de confianza</h2>
+<section id="intervalo-de-confianza-para-la-media" class="level3" data-number="11.4.1">
+<h3 data-number="11.4.1" class="anchored" data-anchor-id="intervalo-de-confianza-para-la-media"><span class="header-section-number">11.4.1</span> Intervalo de confianza para la media</h3>
+<p>Como se mencionó anteriormente, es posible encontrar intervalos de confianza para la mayoría de los parámetros. Para la media poblacional se genera un intervalo de confianza analítico.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Supongamos que un investigador quiere estimar la media de la altura de los estudiantes de una universidad. Toma una muestra aleatoria de 30 estudiantes y calcula que la media muestral es de 1.70 metros con una desviación estándar de 0.10 metros. Dado que el tamaño de la muestra es pequeño, se utiliza la distribución t de Student. Se quiere un nivel de confianza del 95%.</p>
+</div>
+</div>
+<p>Para calcular un intervalo de confianza para la media de una población, se puede utilizar la distribución t de Student o la distribución normal, dependiendo del tamaño de la muestra y de si se conoce la varianza poblacional.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Fórmula
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[IC = \bar{x} \pm t_{\alpha/2} \left(\frac{s}{\sqrt{n}}\right)\]</span></p>
+</div>
+</div>
+<p>Donde <span class="math inline">\(t_{\alpha/2}\)</span> es el valor crítico de t correspondiente al nivel de confianza del 95% y 29 grados de libertad (n-1), (s) es la desviación estándar muestral y (n) es el tamaño de la muestra.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Siguiendo nuestro ejemplo, supongamos que <span class="math inline">\(t_{0.025} \approx 2.045\)</span> para este caso: <span class="math inline">\(IC = 1.70 \pm 2.045 \left(\frac{0.10}{\sqrt{30}}\right) \approx 1.70 \pm 0.374\)</span>, El intervalo de confianza sería aproximadamente (1.63, 1.77). Esto significa que el investigador puede estar 95% seguro de que la media de altura de todos los estudiantes está entre 1.63 y 1.77 metros.</p>
+</div>
+</div>
+<p>sacar el intervalo de confianza para la media con la IA</p>
+<p>Para evaluar la <strong>diferencia de medias</strong> entre dos poblaciones, se construye un intervalo de confianza alrededor de la diferencia de medias muestrales. Dependiendo de si se asumen varianzas iguales o diferentes, se pueden aplicar diferentes métodos, como el método de bootstrapping.</p>
+<p>Supongamos que queremos comparar las alturas promedio de hombres y mujeres en una población. Recogemos datos de 50 hombres y 50 mujeres y encontramos que la media de los hombres es 1.80 metros y la media de las mujeres es 1.65 metros. La diferencia de medias es 0.15 metros. Aplicando el bootstrapping, podemos crear múltiples muestras de nuestras muestras originales para estimar la distribución de la diferencia de medias y, así, construir un intervalo de confianza.</p>
+<p>sacar el intervalo de confianza bootstrapping para la media con la IA</p>
+</section>
+<section id="intervalo-de-confianza-para-la-varianza" class="level3" data-number="11.4.2">
+<h3 data-number="11.4.2" class="anchored" data-anchor-id="intervalo-de-confianza-para-la-varianza"><span class="header-section-number">11.4.2</span> Intervalo de confianza para la varianza</h3>
+<p>la varianza también tiene su intervalo de confianza. Tengamos en cuenta que este intervalo siempre es positivo porque la varianza es positiva.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Supongamos que un investigador mide los tiempos de espera en una fila y obtiene una varianza muestral de (s^2 = 16) minutos² con una muestra de 15 observaciones. Para calcular un intervalo de confianza del 95% para la varianza poblacional</p>
+</div>
+</div>
+<p>El <strong>intervalo de confianza para la varianza</strong> se calcula utilizando la distribución chi-cuadrado. La varianza muestral (s²) es el estimador puntual, y el intervalo se ajusta de acuerdo con la distribución de esta varianza bajo el supuesto de normalidad.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Fórmula
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[IC = \left(\frac{(n-1)s^2}{\chi^2_{\alpha/2}}, \frac{(n-1)s^2}{\chi^2_{1-\alpha/2}}\right)\]</span></p>
+</div>
+</div>
+<p>Donde (n) es el tamaño de la muestra y (^2) son los cuantiles de la distribución chi-cuadrado.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Si (n=15) y con un nivel de confianza del 95%, se pueden encontrar el intervalo: <span class="math inline">\(IC = \left(\frac{(15-1) \times 16}{\chi^2_{0.025, 14}}, \frac{(15-1) \times 16}{\chi^2_{0.975, 14}}\right)\)</span> . Si <span class="math inline">\(\chi^2_{0.025, 14} \approx 27.688\)</span> y <span class="math inline">\(\chi^2_{0.975, 14} \approx 5.629\)</span>: por lo tanto <span class="math inline">\(IC \approx \left(\frac{14 \times 16}{27.688}, \frac{14 \times 16}{5.629}\right) \approx (8.520, 39.658)\)</span> Esto significa que el investigador puede estar 95% seguro de que la varianza del tiempo de espera en la población está entre 8.520 y 39.658 minutos².</p>
+</div>
+</div>
+<p>sacar el intervalo de confianza para la varianza con la IA</p>
+</section>
+</section>
+<section id="pruebas-de-hipótesis" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="pruebas-de-hipótesis"><span class="header-section-number">11.5</span> Pruebas de hipótesis</h2>
+<section id="test-t-de-student-para-una-muestra" class="level3" data-number="11.5.1">
+<h3 data-number="11.5.1" class="anchored" data-anchor-id="test-t-de-student-para-una-muestra"><span class="header-section-number">11.5.1</span> Test t de Student para una muestra</h3>
+<p>NA</p>
+</section>
+<section id="test-de-signos-para-una-muestra" class="level3" data-number="11.5.2">
+<h3 data-number="11.5.2" class="anchored" data-anchor-id="test-de-signos-para-una-muestra"><span class="header-section-number">11.5.2</span> Test de signos para una muestra</h3>
+<p>NA</p>
+</section>
+<section id="test-t-de-student-para-dos-muestras-independientes" class="level3" data-number="11.5.3">
+<h3 data-number="11.5.3" class="anchored" data-anchor-id="test-t-de-student-para-dos-muestras-independientes"><span class="header-section-number">11.5.3</span> Test t de Student para dos muestras independientes</h3>
+<p>NA</p>
+<p>NA</p>
+</section>
+<section id="test-wilcoxon---mann---whitney" class="level3" data-number="11.5.4">
+<h3 data-number="11.5.4" class="anchored" data-anchor-id="test-wilcoxon---mann---whitney"><span class="header-section-number">11.5.4</span> Test Wilcoxon - Mann - Whitney</h3>
+<p>NA</p>
+</section>
+<section id="test-t-de-student-para-dos-muestras-pareadas" class="level3" data-number="11.5.5">
+<h3 data-number="11.5.5" class="anchored" data-anchor-id="test-t-de-student-para-dos-muestras-pareadas"><span class="header-section-number">11.5.5</span> Test t de Student para dos muestras pareadas</h3>
+<p>NA</p>
+</section>
+<section id="pruebas-de-permutaciones-para-la-media" class="level3" data-number="11.5.6">
+<h3 data-number="11.5.6" class="anchored" data-anchor-id="pruebas-de-permutaciones-para-la-media"><span class="header-section-number">11.5.6</span> Pruebas de permutaciones para la media</h3>
+<p>NA</p>
+</section>
+<section id="pruebas-de-permutaciones-otra" class="level3" data-number="11.5.7">
+<h3 data-number="11.5.7" class="anchored" data-anchor-id="pruebas-de-permutaciones-otra"><span class="header-section-number">11.5.7</span> Pruebas de permutaciones otra</h3>
 <p>NA</p>
 
 
@@ -749,13 +917,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../caps/C_09.html" class="pagination-link" aria-label="Pruebas de hipótesis">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Pruebas de hipótesis</span></span>
+      <a href="../caps/C_09.html" class="pagination-link" aria-label="Variables categóricas">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Variables categóricas</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../caps/C_11.html" class="pagination-link" aria-label="Inferencia univariada">
-        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Inferencia univariada</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../caps/C_11.html" class="pagination-link" aria-label="Análisis correlacional">
+        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Análisis correlacional</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

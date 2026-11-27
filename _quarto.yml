@@ -15,7 +15,6 @@ project:
     - caps/C_09.qmd
     - caps/C_10.qmd
     - caps/C_11.qmd
-    - caps/C_12.qmd
 
 book:
   title: "Estadística para Ciencias Sociales"
@@ -41,10 +40,13 @@ book:
         - caps/C_06.qmd
         - caps/C_07.qmd
         - caps/C_08.qmd
+    - part: "Estadística univariada"
+      chapters:
         - caps/C_09.qmd
         - caps/C_10.qmd
+    - part: "Estadística bivariada"
+      chapters:
         - caps/C_11.qmd
-        - caps/C_12.qmd
 format:
   html:
     theme: litera

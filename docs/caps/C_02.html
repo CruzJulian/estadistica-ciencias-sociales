@@ -209,31 +209,47 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../caps/C_08.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Tamaño muestral</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Pruebas de hipótesis</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Estadística univariada</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../caps/C_09.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Pruebas de hipótesis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Variables categóricas</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../caps/C_10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Descriptivos univariados</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Variables numéricas</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Estadística bivariada</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../caps/C_11.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Inferencia univariada</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../caps/C_12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Análisis correlacional</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Análisis correlacional</span></span></a>
   </div>
 </li>
       </ul>
@@ -304,7 +320,7 @@ window.Quarto = {
 <h3 data-number="3.1.1" class="anchored" data-anchor-id="qué-son-los-datos"><span class="header-section-number">3.1.1</span> ¿Qué son los datos?</h3>
 <p>En 1948 apareció la teoría de la información de Shanon. Cualquier tipo de mensaje, sin importar su formato se puede convertir en bits. Esto permite unificar la información y computarla. En el mismo disco duro conviven canciones, videos, fotos, textos y cifras.</p>
 <p>La información que se encuentra con una estructura tabular o anidada estándar se denomina información estructurada. Se trata de tablas de datos, o estructuras anidadas como JSON.</p>
-<p>Por el contrario la información no estructurada está constituida por videos, fotos, audios y textos que no presentan una estructura tabular o anidada.</p>
+<p>Por el contrario la información no estructurada está constituida por videos, fotos, audios y textos que no presentan una estructura tabular o anidada. Claramente esta informaci´no puede presentar otras estructuras, pero la clasificación que hablamos refiere a estructuras de datos, que son tabulares (SQL) o anidadas (No SQL).</p>
 <p>En este sentido, cuando hablamos de datos, nos referimos a “Características o información, generalmente numérica, que se recopilan mediante la observación.” <span class="citation" data-cites="OECD">[@OECD(2008)]</span>, <span class="citation" data-cites="OECDGlossaryofStatisticalTerms">[@OECDGlossaryofStatisticalTerms]</span>, <span class="citation" data-cites="OECDPublishing">[@OECDPublishing]</span>, <span class="citation" data-cites="Paris">[@Paris]</span>, <span class="citation" data-cites="https://doi.org/10.1787/9789264055087-en">[@https://doi.org/10.1787/9789264055087-en.]</span></p>
 <p>Es una definición amplia, que nos permite abordar la información estructurada y no estructurada. Esto se debe, en parte, a que es posible darle estructura a la información. Estos procedimientos corresponden a la ciencia de datos. Para el alcance de este manuscrito, vamos a tomar en consideración únicamente la información estructurada, dejando de lado los procesos mediante los cuales esta información adquirió su estructura.</p>
 <p>Principios de la información estructurada. Atomicidad. Encontrabilidad y coherencia.</p>
@@ -757,10 +773,7 @@ window.Quarto = {
 </section>
 <section id="estructurar-data-no-estructurada" class="level3" data-number="3.4.4">
 <h3 data-number="3.4.4" class="anchored" data-anchor-id="estructurar-data-no-estructurada"><span class="header-section-number">3.4.4</span> Estructurar data no estructurada</h3>
-<p>Estructurar data no estructurada requiere un poco más de trabajo. Al respecto vamos a hablar brevemente de dos maneras distintas que producen resultados parecidos.</p>
-<p>Dentro de la teoría fundamentada existe este paso que se llama codificacion axial, que consiste en relacionar unas categorías inductivas y deductivas con un conjunto de peizas de información. Esta tarea arroja una data estructurada, que me permite entender cuáles categorías están presentes en cada peiza de informacio´n.&nbsp;Como se dijo anteriormente, es posible obtener una tabla que nos indica si dentro de este audio, imagen, o texto se encuentra una categoría. En esta tabla cada categoría es una variable binaria.</p>
-<p>Otrra manera de lograr lo mismo, pero solamente para texto, es la técnica de bag of words. Que consiste en generar una columna por ccada término o palabras presentes en el discruso. Para ello es necesario realizar acciones de limpieza de texto y tokenización. Ahora, con esto se obtienen tablas muy grandes, de miles de columnas porque las palabras distintas en un corpus textual pueden ser mucahs.</p>
-<p>Cuando tenemos datos de otros formatos, como audio, video o imagen, es posible también generar una tabla de datos binarios con categorías, etiquetas u objetos utilizando inteligencia artificial. Estas matrices binarias terminan siendo el insumo para un análisis cualitativo riguroso.</p>
+<p>NA</p>
 
 
 </section>

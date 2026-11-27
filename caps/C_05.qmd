@@ -10,6 +10,12 @@ lang: "es-co"
 El objetivo de la ciencia es el descubrimiento de verdades generales. Los hechos particulares, por supuesto, son fundamentales, pero una simple recopilación de hechos no constituye una ciencia. Al terminar esta sección, podremos reconocer que gran parte de la estadística está orientada a reconciliar dos mundos. Lo que se ve y lo que no se ve. Los casos individuales como parte de un sistema. Las apreciaciones basadas en evidencia que se reconocen como reglas del entonro. Es importante plantearlo así, porque este es el centro de la estadística. 
 
 
+En ciencias sociales, por norma general, no es posible generar escenarios experimentales. Los países, las sociedades, las civilizaciones no se pueden meter en un frasco. No podemos poner en un país cualquiera una guerra civil y luego ver qué sucede si hay una recesión económica en la mitad de esta guerra. Esto ha generado una crítica desde las ciencias baturales, donde sí se puede experimentar la mayoría de las veces. 
+
+
+En ciencias sociales casi siempre estamos observando lo que ocurre. No poniendo las condiciones sino esperando a que ocurra algo para poder ver cómo se desenvuelve. En ese sentido, las ciencias sociales se parecen a la astronomía. Que no se puedan meter los planetas en una botella no hace que la astronomía deje de cer conocimiento científico. 
+
+
 Uno de los métodos de razonamiento empleados hoy en día en estadística y en las ciencias en general es la inferencia, y sus raíces se hallan profundamente en la filosofía clásica y en el desarrollo del método científico moderno. Por ello, para comprender cómo surgió la inferencia estadística y en qué se fundamenta, es necesario entender primero sus bases epistemológicas. 
 
 

@@ -24,7 +24,7 @@ En 1948 apareció la teoría de la información de Shanon. Cualquier tipo de men
 La información que se encuentra con una estructura tabular o anidada estándar se denomina información estructurada. Se trata de tablas de datos, o estructuras anidadas como JSON. 
 
 
-Por el contrario la información no estructurada está constituida por videos, fotos, audios y textos que no presentan una estructura tabular o anidada. 
+Por el contrario la información no estructurada está constituida por videos, fotos, audios y textos que no presentan una estructura tabular o anidada. Claramente esta informaci´no puede presentar otras estructuras, pero la clasificación que hablamos refiere a estructuras de datos, que son tabulares (SQL) o anidadas (No SQL). 
 
 
 En este sentido, cuando hablamos de datos, nos referimos a "Características o información, generalmente numérica, que se recopilan mediante la observación." [@OECD(2008)], [@OECDGlossaryofStatisticalTerms], [@OECDPublishing], [@Paris], [@https://doi.org/10.1787/9789264055087-en.]
@@ -538,16 +538,7 @@ Es muy importante este punto, sobretodo si trabajamos con inteligencia artificia
 ### Estructurar data no estructurada
 
 
-Estructurar data no estructurada requiere un poco más de trabajo. Al respecto vamos a hablar brevemente de dos maneras distintas que producen resultados parecidos. 
-
-
-Dentro de la teoría fundamentada existe este paso que se llama codificacion axial, que consiste en relacionar unas categorías inductivas y deductivas con un conjunto de peizas de información. Esta tarea arroja una data estructurada, que me permite entender cuáles categorías están presentes en cada peiza de informacio´n. Como se dijo anteriormente, es posible obtener una tabla que nos indica si dentro de este audio, imagen, o texto se encuentra una categoría. En esta tabla cada categoría es una variable binaria. 
-
-
-Otrra manera de lograr lo mismo, pero solamente para texto, es la técnica de bag of words. Que consiste en generar una columna por ccada término o palabras presentes en el discruso. Para ello es necesario realizar acciones de limpieza de texto y tokenización. Ahora, con esto se obtienen tablas muy grandes, de miles de columnas porque las palabras distintas en un corpus textual pueden ser mucahs. 
-
-
-Cuando tenemos datos de otros formatos, como audio, video o imagen, es posible también generar una tabla de datos binarios con categorías, etiquetas u objetos utilizando inteligencia artificial. Estas matrices binarias terminan siendo el insumo para un análisis cualitativo riguroso. 
+NA
 
 
 
