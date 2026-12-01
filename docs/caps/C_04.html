@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>5&nbsp; Un breve ensayo sobre distribuciones – Estadística para Ciencias Sociales</title>
+<title>5&nbsp; Muestreo – Estadística para Ciencias Sociales</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -71,6 +71,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -84,7 +113,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../caps/C_01.html">preliminares</a></li><li class="breadcrumb-item"><a href="../caps/C_04.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Un breve ensayo sobre distribuciones</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../caps/C_03.html">Estadística inferencial</a></li><li class="breadcrumb-item"><a href="../caps/C_04.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Muestreo</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -118,7 +147,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">preliminares</span></a>
+ <span class="menu-text">Preliminares</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -136,18 +165,6 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Los datos y su preparación</span></span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../caps/C_03.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Uso de inteligencia artificial</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../caps/C_04.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Un breve ensayo sobre distribuciones</span></span></a>
-  </div>
-</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -161,26 +178,26 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../caps/C_03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Epistemología de la inferencia estadística</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../caps/C_04.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Muestreo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../caps/C_05.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Epistemología de la inferencia estadística</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimación</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../caps/C_06.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Muestreo</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../caps/C_07.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Estimación</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../caps/C_08.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Pruebas de hipótesis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Pruebas de hipótesis</span></span></a>
   </div>
 </li>
       </ul>
@@ -196,14 +213,14 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../caps/C_09.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Variables categóricas</span></span></a>
+  <a href="../caps/C_07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Variables categóricas</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../caps/C_10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Variables numéricas</span></span></a>
+  <a href="../caps/C_08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Variables numéricas</span></span></a>
   </div>
 </li>
       </ul>
@@ -219,8 +236,8 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../caps/C_11.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Análisis correlacional</span></span></a>
+  <a href="../caps/C_09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Análisis correlacional</span></span></a>
   </div>
 </li>
       </ul>
@@ -235,23 +252,53 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Tabla de contenidos</h2>
    
   <ul>
-  <li><a href="#qué-son" id="toc-qué-son" class="nav-link active" data-scroll-target="#qué-son"><span class="header-section-number">5.1</span> qUÉ SON</a></li>
-  <li><a href="#distribuciones-discretas" id="toc-distribuciones-discretas" class="nav-link" data-scroll-target="#distribuciones-discretas"><span class="header-section-number">5.2</span> Distribuciones discretas</a></li>
-  <li><a href="#distribuciones-continuas-simétricas" id="toc-distribuciones-continuas-simétricas" class="nav-link" data-scroll-target="#distribuciones-continuas-simétricas"><span class="header-section-number">5.3</span> Distribuciones continuas SIMÉTRICAS</a></li>
-  <li><a href="#distribuciones-continuas-asimétricas-y-sesgadas" id="toc-distribuciones-continuas-asimétricas-y-sesgadas" class="nav-link" data-scroll-target="#distribuciones-continuas-asimétricas-y-sesgadas"><span class="header-section-number">5.4</span> Distribuciones continuas ASIMÉTRICAS Y SESGADAS</a></li>
-  <li><a href="#supuestos-distribucionales" id="toc-supuestos-distribucionales" class="nav-link" data-scroll-target="#supuestos-distribucionales"><span class="header-section-number">5.5</span> supuestos distribucionales</a></li>
-  <li><a href="#estadística-paramétrica" id="toc-estadística-paramétrica" class="nav-link" data-scroll-target="#estadística-paramétrica"><span class="header-section-number">5.6</span> estadística paramétrica</a></li>
-  <li><a href="#estadística-no-paramétrica" id="toc-estadística-no-paramétrica" class="nav-link" data-scroll-target="#estadística-no-paramétrica"><span class="header-section-number">5.7</span> estadística no paramétrica</a></li>
-  <li><a href="#métodos-computacionales" id="toc-métodos-computacionales" class="nav-link" data-scroll-target="#métodos-computacionales"><span class="header-section-number">5.8</span> métodos computacionales</a></li>
+  <li><a href="#contexto" id="toc-contexto" class="nav-link active" data-scroll-target="#contexto"><span class="header-section-number">5.1</span> Contexto</a>
+  <ul class="collapse">
+  <li><a href="#tendencias" id="toc-tendencias" class="nav-link" data-scroll-target="#tendencias"><span class="header-section-number">5.1.1</span> Tendencias</a></li>
+  <li><a href="#individuos" id="toc-individuos" class="nav-link" data-scroll-target="#individuos"><span class="header-section-number">5.1.2</span> Individuos</a></li>
+  <li><a href="#población" id="toc-población" class="nav-link" data-scroll-target="#población"><span class="header-section-number">5.1.3</span> Población</a></li>
+  <li><a href="#representatividad" id="toc-representatividad" class="nav-link" data-scroll-target="#representatividad"><span class="header-section-number">5.1.4</span> Representatividad</a></li>
+  </ul></li>
+  <li><a href="#conceptos" id="toc-conceptos" class="nav-link" data-scroll-target="#conceptos"><span class="header-section-number">5.2</span> Conceptos</a>
+  <ul class="collapse">
+  <li><a href="#marco-muestral" id="toc-marco-muestral" class="nav-link" data-scroll-target="#marco-muestral"><span class="header-section-number">5.2.1</span> Marco muestral</a></li>
+  <li><a href="#diseño-muestral" id="toc-diseño-muestral" class="nav-link" data-scroll-target="#diseño-muestral"><span class="header-section-number">5.2.2</span> Diseño muestral</a></li>
+  <li><a href="#error-muestral" id="toc-error-muestral" class="nav-link" data-scroll-target="#error-muestral"><span class="header-section-number">5.2.3</span> Error muestral</a></li>
+  <li><a href="#tamaño-muestral" id="toc-tamaño-muestral" class="nav-link" data-scroll-target="#tamaño-muestral"><span class="header-section-number">5.2.4</span> Tamaño muestral</a></li>
+  <li><a href="#muestreo-no-probabilístico" id="toc-muestreo-no-probabilístico" class="nav-link" data-scroll-target="#muestreo-no-probabilístico"><span class="header-section-number">5.2.5</span> Muestreo no probabilístico</a></li>
+  <li><a href="#muestreo-probabilístico" id="toc-muestreo-probabilístico" class="nav-link" data-scroll-target="#muestreo-probabilístico"><span class="header-section-number">5.2.6</span> Muestreo probabilístico</a></li>
+  </ul></li>
+  <li><a href="#muestreo-no-probabilístico-1" id="toc-muestreo-no-probabilístico-1" class="nav-link" data-scroll-target="#muestreo-no-probabilístico-1"><span class="header-section-number">5.3</span> Muestreo no probabilístico</a>
+  <ul class="collapse">
+  <li><a href="#muestreo-por-cuotas" id="toc-muestreo-por-cuotas" class="nav-link" data-scroll-target="#muestreo-por-cuotas"><span class="header-section-number">5.3.1</span> Muestreo por cuotas</a></li>
+  <li><a href="#bola-de-nieve" id="toc-bola-de-nieve" class="nav-link" data-scroll-target="#bola-de-nieve"><span class="header-section-number">5.3.2</span> Bola de nieve</a></li>
+  <li><a href="#muestreo-direccional" id="toc-muestreo-direccional" class="nav-link" data-scroll-target="#muestreo-direccional"><span class="header-section-number">5.3.3</span> Muestreo direccional</a></li>
+  <li><a href="#muestreo-por-convivencia" id="toc-muestreo-por-convivencia" class="nav-link" data-scroll-target="#muestreo-por-convivencia"><span class="header-section-number">5.3.4</span> Muestreo por convivencia</a></li>
+  <li><a href="#muestreo-accidental" id="toc-muestreo-accidental" class="nav-link" data-scroll-target="#muestreo-accidental"><span class="header-section-number">5.3.5</span> Muestreo accidental</a></li>
+  </ul></li>
+  <li><a href="#muestreo-probabilístico-1" id="toc-muestreo-probabilístico-1" class="nav-link" data-scroll-target="#muestreo-probabilístico-1"><span class="header-section-number">5.4</span> Muestreo probabilístico</a>
+  <ul class="collapse">
+  <li><a href="#muestreo-aleatorio-simple" id="toc-muestreo-aleatorio-simple" class="nav-link" data-scroll-target="#muestreo-aleatorio-simple"><span class="header-section-number">5.4.1</span> Muestreo aleatorio simple</a></li>
+  <li><a href="#muestreo-por-etapas" id="toc-muestreo-por-etapas" class="nav-link" data-scroll-target="#muestreo-por-etapas"><span class="header-section-number">5.4.2</span> Muestreo por etapas</a></li>
+  <li><a href="#muestreo-por-conglomerados" id="toc-muestreo-por-conglomerados" class="nav-link" data-scroll-target="#muestreo-por-conglomerados"><span class="header-section-number">5.4.3</span> Muestreo por conglomerados</a></li>
+  <li><a href="#muestreo-estratificado" id="toc-muestreo-estratificado" class="nav-link" data-scroll-target="#muestreo-estratificado"><span class="header-section-number">5.4.4</span> Muestreo estratificado</a></li>
+  <li><a href="#factores-de-expansión" id="toc-factores-de-expansión" class="nav-link" data-scroll-target="#factores-de-expansión"><span class="header-section-number">5.4.5</span> Factores de expansión</a></li>
+  </ul></li>
+  <li><a href="#tamaño-muestral-1" id="toc-tamaño-muestral-1" class="nav-link" data-scroll-target="#tamaño-muestral-1"><span class="header-section-number">5.5</span> Tamaño muestral</a>
+  <ul class="collapse">
+  <li><a href="#error-muestral-1" id="toc-error-muestral-1" class="nav-link" data-scroll-target="#error-muestral-1"><span class="header-section-number">5.5.1</span> Error muestral</a></li>
+  <li><a href="#empate-técnico" id="toc-empate-técnico" class="nav-link" data-scroll-target="#empate-técnico"><span class="header-section-number">5.5.2</span> Empate técnico</a></li>
+  <li><a href="#cálculo-del-tamaño-muestral" id="toc-cálculo-del-tamaño-muestral" class="nav-link" data-scroll-target="#cálculo-del-tamaño-muestral"><span class="header-section-number">5.5.3</span> Cálculo del tamaño muestral</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../caps/C_01.html">preliminares</a></li><li class="breadcrumb-item"><a href="../caps/C_04.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Un breve ensayo sobre distribuciones</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../caps/C_03.html">Estadística inferencial</a></li><li class="breadcrumb-item"><a href="../caps/C_04.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Muestreo</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Un breve ensayo sobre distribuciones</span></h1>
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Muestreo</span></h1>
 </div>
 
 
@@ -268,39 +315,466 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="qué-son" class="level2" data-number="5.1">
-<h2 data-number="5.1" class="anchored" data-anchor-id="qué-son"><span class="header-section-number">5.1</span> qUÉ SON</h2>
-<p>NA</p>
+<p>El muestreo tiene un problema, y es que cuando alguien quiere repetir la tarea, si elige otra muestra diferente, de la misma población, probablemente tenga resultados distintos.</p>
+<p>¿Qué hacemos para probar la sopa? Sacamos una cucharada, la probamos y obtenemos una conclusión sobre toda la sopa sin haberla probado toda. Si la muestra ha sido tomada sin trampas, sin escoger lo que más conviene, podemos tener una idea del sabor de la sopa. Este es el principio subyacente de la inferencia estadística.</p>
+<p>Los investigadores quieren averiguar algo sobre una población, pero no tienen tiempo o dinero para estudiarla toda. ¿qué hacen? Seleccionan una cantidad pequeña de unidades de la población , estudian esas unidades, generalmente individuos, y utilizan esa información para sacar conclusiones sobre toda de la población.</p>
+<section id="contexto" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="contexto"><span class="header-section-number">5.1</span> Contexto</h2>
+<section id="tendencias" class="level3" data-number="5.1.1">
+<h3 data-number="5.1.1" class="anchored" data-anchor-id="tendencias"><span class="header-section-number">5.1.1</span> Tendencias</h3>
+<p>No buscamos genera afirmaciones individuales. comportamientos globales en torno a un proceso que no corresponden al comportamiento de los individuos de manera puntual. Las tendencias son comportamientos globales, que los individuos acatan probablemente.</p>
 </section>
-<section id="distribuciones-discretas" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="distribuciones-discretas"><span class="header-section-number">5.2</span> Distribuciones discretas</h2>
-<p>NA</p>
+<section id="individuos" class="level3" data-number="5.1.2">
+<h3 data-number="5.1.2" class="anchored" data-anchor-id="individuos"><span class="header-section-number">5.1.2</span> Individuos</h3>
+<p>Los individuos Son unidades de análisis sobre las cuales vamos a generar un modelo. Son el sujeto de nuestra teoría.</p>
 </section>
-<section id="distribuciones-continuas-simétricas" class="level2" data-number="5.3">
-<h2 data-number="5.3" class="anchored" data-anchor-id="distribuciones-continuas-simétricas"><span class="header-section-number">5.3</span> Distribuciones continuas SIMÉTRICAS</h2>
-<p>NA</p>
+<section id="población" class="level3" data-number="5.1.3">
+<h3 data-number="5.1.3" class="anchored" data-anchor-id="población"><span class="header-section-number">5.1.3</span> Población</h3>
+<p>Para cualquier pregunta que interese responder, primero es necesario dirigir la atención a un grupo particular de individuos: personas, ciudades, animales, televisores, discos rígidos, tornillos o lamparitas.</p>
 </section>
-<section id="distribuciones-continuas-asimétricas-y-sesgadas" class="level2" data-number="5.4">
-<h2 data-number="5.4" class="anchored" data-anchor-id="distribuciones-continuas-asimétricas-y-sesgadas"><span class="header-section-number">5.4</span> Distribuciones continuas ASIMÉTRICAS Y SESGADAS</h2>
-<p>NA</p>
+<section id="representatividad" class="level3" data-number="5.1.4">
+<h3 data-number="5.1.4" class="anchored" data-anchor-id="representatividad"><span class="header-section-number">5.1.4</span> Representatividad</h3>
+<p>Una muestra es representativa de la población cuando todas las características importantes de la población tienen que estar en la muestra en la misma proporción que en la población.</p>
 </section>
-<section id="supuestos-distribucionales" class="level2" data-number="5.5">
-<h2 data-number="5.5" class="anchored" data-anchor-id="supuestos-distribucionales"><span class="header-section-number">5.5</span> supuestos distribucionales</h2>
-<p>NA</p>
 </section>
-<section id="estadística-paramétrica" class="level2" data-number="5.6">
-<h2 data-number="5.6" class="anchored" data-anchor-id="estadística-paramétrica"><span class="header-section-number">5.6</span> estadística paramétrica</h2>
-<p>NA</p>
+<section id="conceptos" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="conceptos"><span class="header-section-number">5.2</span> Conceptos</h2>
+<section id="marco-muestral" class="level3" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="marco-muestral"><span class="header-section-number">5.2.1</span> Marco muestral</h3>
+<p>El marco muestral es el conjunto de todos los elementos o unidades de la población que son accesibles para ser seleccionados en la muestra.</p>
+<p>Este marco debe ser representativo de (preferiblemente contener toda) la población objetivo para garantizar la validez de los resultados. Un marco muestral bien definido es crucial para evitar sesgos en la selección de la muestra.</p>
 </section>
-<section id="estadística-no-paramétrica" class="level2" data-number="5.7">
-<h2 data-number="5.7" class="anchored" data-anchor-id="estadística-no-paramétrica"><span class="header-section-number">5.7</span> estadística no paramétrica</h2>
-<p>NA</p>
+<section id="diseño-muestral" class="level3" data-number="5.2.2">
+<h3 data-number="5.2.2" class="anchored" data-anchor-id="diseño-muestral"><span class="header-section-number">5.2.2</span> Diseño muestral</h3>
+<p>El diseño muestral es el plan que describe cómo se selecciona la muestra a partir del marco muestral. Puede incluir diferentes técnicas de muestreo, como el muestreo aleatorio simple, el muestreo estratificado, el muestreo por conglomerados, entre otros.</p>
+<p>La elección del diseño depende de los objetivos del estudio, las características de la población y los recursos disponibles.</p>
+<p>Es el diseño muestral lo que le da representatividad a la muestra.</p>
 </section>
-<section id="métodos-computacionales" class="level2" data-number="5.8">
-<h2 data-number="5.8" class="anchored" data-anchor-id="métodos-computacionales"><span class="header-section-number">5.8</span> métodos computacionales</h2>
-<p>NA</p>
+<section id="error-muestral" class="level3" data-number="5.2.3">
+<h3 data-number="5.2.3" class="anchored" data-anchor-id="error-muestral"><span class="header-section-number">5.2.3</span> Error muestral</h3>
+<p>El error muestral es la diferencia entre el valor estimado a partir de la muestra y el valor real en la población. Este error surge debido a que la muestra es solo una parte de la población y no refleja completamente su variabilidad.</p>
+<p>El tamaño de la muestra, el diseño muestral y el método de estimación influyen en la magnitud del error muestral.</p>
+</section>
+<section id="tamaño-muestral" class="level3" data-number="5.2.4">
+<h3 data-number="5.2.4" class="anchored" data-anchor-id="tamaño-muestral"><span class="header-section-number">5.2.4</span> Tamaño muestral</h3>
+<p>El tamaño muestral es la cantidad de unidades que se seleccionarán del marco muestral para ser incluidas en el estudio. Un tamaño muestral adecuado es fundamental para asegurar la precisión y confiabilidad de los resultados.</p>
+<p>La determinación del tamaño muestral depende del nivel de confianza deseado, el margen de error aceptable y la variabilidad esperada en la población.</p>
+<p>Es el tamaño muestral lo que le da significancia a las estimaciones. No hay muestras significativas.</p>
+</section>
+<section id="muestreo-no-probabilístico" class="level3" data-number="5.2.5">
+<h3 data-number="5.2.5" class="anchored" data-anchor-id="muestreo-no-probabilístico"><span class="header-section-number">5.2.5</span> Muestreo no probabilístico</h3>
+<p>No todos los elementos tienen probabilidad de ser seleccionados</p>
+<ul>
+<li><p>La muestra no es representativa (rigurosamente)</p></li>
+<li><p>No es posible calcular el error muestral</p></li>
+<li><p>Requiere menos recursos</p></li>
+</ul>
+<p>Algunas de las técnicas de este tipo de muestreo son</p>
+<ul>
+<li><p>Por cuotas</p></li>
+<li><p>Bola de nieve</p></li>
+<li><p>Discrecional</p></li>
+<li><p>Conveniencia</p></li>
+<li><p>Accidental</p></li>
+</ul>
+</section>
+<section id="muestreo-probabilístico" class="level3" data-number="5.2.6">
+<h3 data-number="5.2.6" class="anchored" data-anchor-id="muestreo-probabilístico"><span class="header-section-number">5.2.6</span> Muestreo probabilístico</h3>
+<p>Todos los individuos en la población tienen una probabilidad específica de ser seleccionados para la muestra.</p>
+<ul>
+<li><p>Aleatorio simple</p></li>
+<li><p>Por etapas</p></li>
+<li><p>Por conglomerados</p></li>
+<li><p>Por estratos</p></li>
+</ul>
+</section>
+</section>
+<section id="muestreo-no-probabilístico-1" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="muestreo-no-probabilístico-1"><span class="header-section-number">5.3</span> Muestreo no probabilístico</h2>
+<p>Aclarando que el muestreo no probabilístico no produce muestras necesriamente representativas, incluso aumentando sustancialmente el tamaño muestral, se presentan algunas écnicas</p>
+<section id="muestreo-por-cuotas" class="level3" data-number="5.3.1">
+<h3 data-number="5.3.1" class="anchored" data-anchor-id="muestreo-por-cuotas"><span class="header-section-number">5.3.1</span> Muestreo por cuotas</h3>
+<p>Consiste en dividir la población en segmentos y obtener una cuota de cada segmento.</p>
+<p>Se utiliza cuando se tienen segmentos relevantes pero no se tiene acceso al marco muestral.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Se utiliza cuando se tienen segmentos relevantes pero no se tiene acceso al marco muestral. En un estudio sobre preferencias de compra de automóviles, se decide utilizar el muestreo por cuotas para asegurar que la muestra sea representativa en términos de género y edad. El investigador establece cuotas basadas en la distribución de la población: - <strong>Género</strong>: 50% hombres, 50% mujeres. - <strong>Edad</strong>: 25% de 18-29 años, 25% de 30-39 años, 25% de 40-49 años, 25% de 50 años o más. El investigador luego selecciona participantes hasta que se cumplan las cuotas establecidas, por ejemplo, 100 hombres y 100 mujeres, distribuidos equitativamente entre los diferentes grupos de edad.</p>
+</div>
+</div>
+<p>Este método asegura que todas las categorías importantes estén adecuadamente representadas en la muestra.</p>
+</section>
+<section id="bola-de-nieve" class="level3" data-number="5.3.2">
+<h3 data-number="5.3.2" class="anchored" data-anchor-id="bola-de-nieve"><span class="header-section-number">5.3.2</span> Bola de nieve</h3>
+<p>Cada individuo refiere nuevos individuos.</p>
+<p>Se utiliza con poblaciones sensibles.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En un estudio sobre los hábitos de ahorro entre migrantes de un país específico, se utiliza el muestreo bola de nieve debido a la dificultad de acceder a esta población. El investigador comienza con un pequeño grupo de migrantes conocidos que participan en el estudio. Luego, estos participantes refieren a otros migrantes que también podrían estar interesados en participar.</p>
+</div>
+</div>
+<p>A medida que más personas son entrevistadas, se continúa pidiendo referencias, lo que permite que la muestra “crezca como una bola de nieve”. Este método es especialmente útil para poblaciones difíciles de alcanzar o cuando no existe un marco muestral claro.</p>
+</section>
+<section id="muestreo-direccional" class="level3" data-number="5.3.3">
+<h3 data-number="5.3.3" class="anchored" data-anchor-id="muestreo-direccional"><span class="header-section-number">5.3.3</span> Muestreo direccional</h3>
+<p>Consiste en tomar de la población los individuos que resulten representativos bajo el jucio de un experto</p>
+<p>Se utiliza cuando hay un experto que ha realizado estudios previos.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En un estudio exploratorio sobre las opiniones de expertos en inteligencia artificial, se decide utilizar el muestreo discrecional. El investigador selecciona intencionadamente a un grupo de 10 expertos reconocidos en el campo, basándose en su conocimiento y reputación en la industria.</p>
+</div>
+</div>
+<p>La selección no es aleatoria, sino que se realiza según el criterio del investigador, quien elige a estos expertos por considerarlos los más apropiados para proporcionar información valiosa y relevante para el estudio.</p>
+</section>
+<section id="muestreo-por-convivencia" class="level3" data-number="5.3.4">
+<h3 data-number="5.3.4" class="anchored" data-anchor-id="muestreo-por-convivencia"><span class="header-section-number">5.3.4</span> Muestreo por convivencia</h3>
+<p>Consiste en estudiar los individuos más cercanos o voluntarios, ya que estos son más accesibles.</p>
+<p>Se utiliza en estudios cuyas poblaciones no son accesibles.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En un estudio piloto sobre las preferencias de snacks saludables entre estudiantes universitarios, el investigador utiliza el muestreo por conveniencia debido a limitaciones de tiempo y recursos.</p>
+</div>
+</div>
+<p>El investigador selecciona a los estudiantes del curso de muestreo para que respondan a una breve encuesta. Este método se elige porque los participantes son fácilmente accesibles, aunque no necesariamente representan a toda la población estudiantil.</p>
+</section>
+<section id="muestreo-accidental" class="level3" data-number="5.3.5">
+<h3 data-number="5.3.5" class="anchored" data-anchor-id="muestreo-accidental"><span class="header-section-number">5.3.5</span> Muestreo accidental</h3>
+<p>Se selecciona un mecanismo de selección o acceso a los individuos encontrándolos por casualidad en un espacio definido sin ningún juicio previo.</p>
+<p>Se utiliza en poblaciones particularmente grandes con fines descriptivos y prácticos.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En un estudio sobre las tendencias de la moda un investigador utiliza el muestreo accidental. Se aborda a los primeros 30 clientes que ingresan en una tienda de ropa durante una mañana para que respondan a una encuesta de satisfacción</p>
+</div>
+</div>
+<p>Este método es accidental porque se seleccionan a los participantes en el lugar y momento de recolección.</p>
+</section>
+</section>
+<section id="muestreo-probabilístico-1" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="muestreo-probabilístico-1"><span class="header-section-number">5.4</span> Muestreo probabilístico</h2>
+<section id="muestreo-aleatorio-simple" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="muestreo-aleatorio-simple"><span class="header-section-number">5.4.1</span> Muestreo aleatorio simple</h3>
+<p>El muestreo aleatorio simple es el más básico, consiste en la selección completamente aleatoria de la muestra.</p>
+<p>Definir la población Obtener el marco muestral Definir un tamaño muestral <span class="math inline">\(n\)</span> Elegir aleatoriamente <span class="math inline">\(n\)</span> ondividuos de la población</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En un estudio sobre los hábitos de lectura de la población adulta en una ciudad, se decide utilizar el muestreo aleatorio simple. A partir de un listado completo de los 10,000 residentes adultos de la ciudad, el investigador selecciona 500 personas utilizando un generador de números aleatorios.</p>
+</div>
+</div>
+<p>Cada individuo tiene la misma probabilidad de ser seleccionado, lo que asegura que la muestra sea representativa de toda la población, minimizando sesgos en la selección.</p>
+</section>
+<section id="muestreo-por-etapas" class="level3" data-number="5.4.2">
+<h3 data-number="5.4.2" class="anchored" data-anchor-id="muestreo-por-etapas"><span class="header-section-number">5.4.2</span> Muestreo por etapas</h3>
+<p>Es un muestreo que se realiza en varias etapas. Está diseñado para casos en onde los individuos se distribuyen en grupos. Si no tenemos el marco mustral de todos los individuos, pero sabemos que se disttribuyen en grupos y tenemos el marco muestral de los grupos, pooemos obtener una muestra aleatoria de los grupos y seleccionar una muestra de individuos sobre los grupos sleleccionados.</p>
+<p>Se denomina Bietápico (2 etapas) Polietápico (3 etapas o más) Es necesario calcular tamaño muestral en cada etapa</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En un estudio nacional sobre el nivel educativo en zonas rurales, se utiliza el muestreo por etapas para facilitar la selección de la muestra. 1. <strong>Primera etapa</strong>: Se seleccionan al azar 10 estados de un total de 32 en el país.2 . <strong>Segunda etapa</strong>: Dentro de cada estado seleccionado, se eligen aleatoriamente 3 municipios rurales. 3. <strong>Tercera etapa</strong>: En cada municipio, se seleccionan aleatoriamente 5 escuelas primarias. 4. <strong>Cuarta etapa</strong>: Dentro de cada escuela seleccionada, se eligen al azar 30 estudiantes para participar en el estudio.</p>
+</div>
+</div>
+<p>Este método permite una selección eficiente y representativa en poblaciones grandes y dispersas, utilizando un enfoque jerárquico y secuencial.</p>
+</section>
+<section id="muestreo-por-conglomerados" class="level3" data-number="5.4.3">
+<h3 data-number="5.4.3" class="anchored" data-anchor-id="muestreo-por-conglomerados"><span class="header-section-number">5.4.3</span> Muestreo por conglomerados</h3>
+<p>Es un tipo especial del muestreo por etapas, en este caso, hay una etapa que no es necesario incluir todos los grupos. Con solo una muestra es suficiente.</p>
+<p>Son heterogéneos en su interior. Son homogéneos entre sí Se selecciona una muestra primaria Se selecciona una muestra secundaria Ejemplo: ciudades, salones, centros comerciales</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En un estudio sobre el impacto de programas educativos en escuelas primarias, se utiliza el muestreo por conglomerados para simplificar el proceso de recolección de datos. 1. <strong>Primera etapa</strong>: Se seleccionan al azar 20 escuelas primarias de un listado completo de 200 en una región determinada. 2. <strong>Segunda etapa</strong>: Dentro de cada escuela seleccionada, se eligen al azar 3 clases para participar en el estudio. 3. <strong>Tercera etapa</strong>: Se recopilan datos de todos los estudiantes de las clases seleccionadas.</p>
+</div>
+</div>
+<p>Este método es útil cuando la población está agrupada en unidades naturales, como escuelas o barrios, y facilita la logística y los costos al reducir el número de unidades primarias que se deben tratar.</p>
+</section>
+<section id="muestreo-estratificado" class="level3" data-number="5.4.4">
+<h3 data-number="5.4.4" class="anchored" data-anchor-id="muestreo-estratificado"><span class="header-section-number">5.4.4</span> Muestreo estratificado</h3>
+<p>Es un tipo especial del muestreo por etapas, en este caso, hay una etapa que es necesarioincluir todos los grupos.</p>
+<p>Los estratos: Son homogéneos en su interior Son heterogéneos entre sí Se selecciona una censo de estratos Se selecciona una muestra de unidades</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En un estudio sobre la satisfacción laboral en una empresa multinacional, se utiliza el muestreo estratificado para asegurar que todas las divisiones y niveles jerárquicos de la empresa estén representados. 1. <strong>Primera etapa</strong>: Se divide a los empleados en diferentes estratos según su departamento (por ejemplo, Finanzas, Recursos Humanos, Marketing, etc.). 2. <strong>Segunda etapa</strong>: Se selecciona una muestra aleatoria de empleados de cada estrato para participar en la encuesta de satisfacción.</p>
+</div>
+</div>
+<p>Este método garantiza que cada subgrupo relevante dentro de la población esté representado en la muestra, permitiendo comparaciones más precisas entre diferentes departamentos y niveles jerárquicos.</p>
+</section>
+<section id="factores-de-expansión" class="level3" data-number="5.4.5">
+<h3 data-number="5.4.5" class="anchored" data-anchor-id="factores-de-expansión"><span class="header-section-number">5.4.5</span> Factores de expansión</h3>
+<p>Cuando tenemos un diseño muestral, es posible saber cuántos individuos de la población son representados por un individuo de la muestra. Esta cantidad se denomina <em>Factores de expansión</em>.</p>
+<p>Los factores de expansión son particularmente útiles para calcular totales poblacionales.</p>
+</section>
+</section>
+<section id="tamaño-muestral-1" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="tamaño-muestral-1"><span class="header-section-number">5.5</span> Tamaño muestral</h2>
+<p>El <strong>tamaño muestral</strong> es un aspecto crucial en el diseño de estudios estadísticos, ya que influye directamente en la precisión y confiabilidad de las estimaciones. Comprender cómo determinar el tamaño de muestra adecuado es fundamental para obtener resultados válidos y aplicables a una población más amplia.</p>
+<p>El <strong>tamaño de muestra</strong> afecta directamente la precisión de las estimaciones. Un mayor tamaño de muestra generalmente reduce el error estándar, disminuye el margen de error y mejora la confiabilidad de las estimaciones. Sin embargo, también implica un aumento en los costos y el tiempo de recolección de datos.</p>
+<section id="error-muestral-1" class="level3" data-number="5.5.1">
+<h3 data-number="5.5.1" class="anchored" data-anchor-id="error-muestral-1"><span class="header-section-number">5.5.1</span> Error muestral</h3>
+<p>El <strong>margen de error</strong> es una medida que refleja la cantidad de incertidumbre asociada a una estimación puntual. Se define como la mitad de la longitud de un intervalo de confianza y representa la variabilidad esperada en una estimación debido al muestreo. Cuanto mayor sea el margen de error, menos confiable será la estimación.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Encuesta electoral:</strong> En una encuesta a 1,000 votantes, el 48% afirma que votará por el candidato A. Si el margen de error es de ±3%, esto indica que el porcentaje real de votantes que apoyan al candidato A se estima que está entre el 45% y el 51%. Esto se puede expresar como un intervalo de confianza de (0.45, 0.51).</p>
+</div>
+</div>
+<p>El margen de error se expresa por medio de expresiones matemáticas se puede calcular utilizando la siguiente fórmula:</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Fórmula
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[\text{Margen de error} = Z \times \left(\frac{\sigma}{\sqrt{n}}\right)\]</span></p>
+<p>Donde:</p>
+<ul>
+<li><p><span class="math inline">\(Z\)</span> es el valor crítico de la distribución normal estándar (por ejemplo, 1.96 para un nivel de confianza del 95%).</p></li>
+<li><p><span class="math inline">\(\sigma\)</span> es la desviación estándar de la población (o de la muestra si la desviación estándar de la población no está disponible).</p></li>
+<li><p><span class="math inline">\(n\)</span> es el tamaño de la muestra.</p></li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Estimación de ingresos:</strong> Se estima que el ingreso promedio de una población es de $50,000 con un margen de error de ±$2,000. Esto implica que el ingreso promedio real en la población se espera que esté entre $48,000 y $52,000. En este caso, el margen de error nos proporciona una indicación clara de la posible variabilidad en los ingresos de la población.</p>
+</div>
+</div>
+</section>
+<section id="empate-técnico" class="level3" data-number="5.5.2">
+<h3 data-number="5.5.2" class="anchored" data-anchor-id="empate-técnico"><span class="header-section-number">5.5.2</span> Empate técnico</h3>
+<p>El <strong>empate técnico</strong> ocurre cuando las diferencias entre dos estimaciones puntuales, como medias o proporciones, no son estadísticamente significativas debido al margen de error. En este caso, las diferencias observadas podrían ser el resultado de la variabilidad muestral y no reflejan una verdadera diferencia en la población.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Encuesta electoral:</strong> En una encuesta a 1,200 votantes, el candidato A obtiene el 46% de las intenciones de voto y el candidato B el 44%, con un margen de error de ±3%. Dado que el margen de error abarca los porcentajes de ambos candidatos (43% a 49% para A y 41% a 47% para B), se considera un empate técnico. Esto sugiere que no hay suficiente evidencia para afirmar que uno de los candidatos es preferido sobre el otro.</p>
+</div>
+</div>
+</section>
+<section id="cálculo-del-tamaño-muestral" class="level3" data-number="5.5.3">
+<h3 data-number="5.5.3" class="anchored" data-anchor-id="cálculo-del-tamaño-muestral"><span class="header-section-number">5.5.3</span> Cálculo del tamaño muestral</h3>
+<p>El tamaño de muestra óptimo se calcula bajo el supuesto de que cada registro genera un costo. En este sentido, la optimización se realiza disminuyendo el tamaño muestral con la restricción de que las estimaciones sean estadísticamente distintas de cero.</p>
+<p>Hay varios factores que debemos tomar en consideración al momento de definir el tamaño muestral de nuestro estudio.</p>
+<p><strong>Costos:</strong> Es fundamental considerar los costos asociados a la recolección de datos. Un tamaño muestral mayor a lo necesario puede generar costos innecesarios, mientras que un tamaño menor puede resultar en una estimación menos útil.</p>
+<p><strong>Variabilidad:</strong> La variabilidad dentro de la población impacta la determinación del tamaño de la muestra. Si la población es altamente variable, se necesitará un tamaño de muestra mayor para capturar esta variabilidad.</p>
+<p><strong>Nivel de confianza y margen de error deseados:</strong> Un mayor nivel de confianza o un margen de error más pequeño requerirá un tamaño de muestra más grande. Por ejemplo, si deseamos un nivel de confianza del 99% en lugar del 95%, el tamaño de la muestra tendrá que aumentar.</p>
+<p><strong>Tamaño poblacional:</strong> En poblaciones muy grandes, la relación entre el tamaño de la muestra y el tamaño poblacional es menos crítica. Sin embargo, en poblaciones pequeñas, se debe considerar el efecto de la muestra sobre el total.</p>
+<p>Estimación de una Proporción con Tamaño Poblacional Conocido. Cuando se conoce el tamaño de la población y se desea estimar una proporción, se puede utilizar la siguiente fórmula:</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Fórmula
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[n = \frac{N \cdot Z^2 \cdot p(1 - p)}{(N - 1) \cdot E^2 + Z^2 \cdot p(1 - p)}\]</span></p>
+<p>Donde:</p>
+<ul>
+<li><p><span class="math inline">\(n\)</span> = tamaño de la muestra</p></li>
+<li><p><span class="math inline">\(N\)</span> = tamaño de la población</p></li>
+<li><p><span class="math inline">\(Z\)</span> = valor crítico de la distribución normal (por ejemplo, 1.96 para un nivel de confianza del 95%)</p></li>
+<li><p><span class="math inline">\(p\)</span> = proporción estimada de la población (por ejemplo, 0.5 si no se conoce)</p></li>
+<li><p><span class="math inline">\(E\)</span> = margen de error deseado</p></li>
+</ul>
+</div>
+</div>
+<p>Estimación de una Proporción con Tamaño Poblacional Desconocido Cuando el tamaño de la población es desconocido, se utiliza la siguiente fórmula simplificada:</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Fórmula
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[n = \frac{Z^2 \cdot p(1 - p)}{E^2}\]</span></p>
+<p>Donde:</p>
+<ul>
+<li><p><span class="math inline">\(n\)</span> = tamaño de la muestra</p></li>
+<li><p><span class="math inline">\(Z\)</span> = valor crítico de la distribución normal (por ejemplo, 1.96 para un nivel de confianza del 95%)</p></li>
+<li><p><span class="math inline">\(p\)</span> = proporción estimada de la población (puede ser 0.5 si se desea máxima variabilidad)</p></li>
+<li><p><span class="math inline">\(E\)</span> = margen de error deseado</p></li>
+</ul>
+</div>
+</div>
+<p>Estimación de una Media con Tamaño Poblacional Conocido Si el tamaño de la población es conocido y se desea estimar la media, se utiliza la siguiente fórmula:</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Fórmula
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[n = \frac{N \cdot Z^2 \cdot \sigma^2}{(N - 1) \cdot E^2 + Z^2 \cdot \sigma^2}\]</span></p>
+<p>Donde:</p>
+<ul>
+<li><p><span class="math inline">\(n\)</span> = tamaño de la muestra</p></li>
+<li><p><span class="math inline">\(N\)</span> = tamaño de la población</p></li>
+<li><p><span class="math inline">\(Z\)</span> = valor crítico de la distribución normal (por ejemplo, 1.96 para un nivel de confianza del 95%)</p></li>
+<li><p><span class="math inline">\(\sigma\)</span> = desviación estándar de la población</p></li>
+<li><p><span class="math inline">\(E\)</span> = margen de error deseado</p></li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Costo-beneficio:</strong> Supongamos que al calcular el tamaño muestral óptimo se determina que es de 100 encuestas. Si se decide llevar a cabo 150 encuestas, aunque se logra una mayor precisión, el costo adicional debe justificarse por los beneficios esperados del estudio.</p>
+</div>
+</div>
+<p>Estimación de una Media con Tamaño Poblacional Desconocido Cuando el tamaño de la población es desconocido, se utiliza la siguiente fórmula:</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Fórmula
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[n = \frac{Z^2 \cdot \sigma^2}{E^2}\]</span></p>
+<p>Donde:</p>
+<ul>
+<li><p><span class="math inline">\(n\)</span> es el tamaño de la muestra</p></li>
+<li><p><span class="math inline">\(Z\)</span> es el valor crítico de la distribución normal (por ejemplo, 1.96 para un nivel de confianza del 95%)</p></li>
+<li><p><span class="math inline">\(\sigma\)</span> es el desviación estándar de la población (o de la muestra si es necesario)</p></li>
+<li><p><span class="math inline">\(E\)</span> es el margen de error deseado</p></li>
+</ul>
+</div>
+</div>
+<p>Es importante considerar que, al utilizar estas fórmulas, se deben tener en cuenta supuestos como la normalidad de la población y la aleatoriedad de la muestra. Además, los valores de <span class="math inline">\(p\)</span> y <span class="math inline">\(\sigma\)</span> deben ser estimados de forma adecuada para obtener resultados confiables. Para poblaciones pequeñas, es recomendable aplicar una corrección de población finita si se utiliza la fórmula con el tamaño poblacional conocido.</p>
+<p>Estas fórmulas son herramientas esenciales en la investigación estadística y permiten a los investigadores diseñar estudios que produzcan estimaciones precisas y confiables.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En un estudio sobre hábitos de consumo, se determina que el costo de encuestar a un individuo es de $10. Si se quiere estimar el gasto promedio mensual con un margen de error de ±$5 y un nivel de confianza del 95%, se puede calcular el tamaño de muestra necesario utilizando la fórmula del tamaño de muestra:</p>
+<p><span class="math display">\[n = \left(\frac{Z^2 \cdot \sigma^2}{E^2}\right)\]</span></p>
+<p>Donde:</p>
+<ul>
+<li><span class="math inline">\(E\)</span> es el margen de error deseado.</li>
+</ul>
+<p>Al determinar que la desviación estándar de los gastos mensuales es $50, se puede calcular el tamaño muestral óptimo para cumplir con los criterios de estudio.</p>
+</div>
+</div>
+<p>En resumen, un tamaño muestral mayor al óptimo produce estimaciones que son distintas de cero, pero incurre en costos innecesarios. Por otro lado, un tamaño muestral menor al óptimo produce estimaciones que son estadísticamente iguales a cero, disminuyendo la utilidad del ejercicio. Por lo tanto, encontrar un equilibrio entre precisión y costo es esencial en el diseño de estudios estadísticos.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -706,13 +1180,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../caps/C_03.html" class="pagination-link" aria-label="Uso de inteligencia artificial">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Uso de inteligencia artificial</span></span>
+      <a href="../caps/C_03.html" class="pagination-link" aria-label="Epistemología de la inferencia estadística">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Epistemología de la inferencia estadística</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../caps/C_05.html" class="pagination-link" aria-label="Epistemología de la inferencia estadística">
-        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Epistemología de la inferencia estadística</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../caps/C_05.html" class="pagination-link" aria-label="Estimación">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimación</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -225,9 +225,6 @@ Toda esa historia es para ilustrar algunas ocasiones en las que hay datos que no
 En un estudio que estábamos con personas de varios países simultáneamente, en el momento de preguntar la ciudad, no podíamos poner la lista de todas las ciudades posibles de los 4 países que participaban. cada país tiene más de mil lugares donde pueden vivir las personas. Entonces lo dejamos como una pregunta abierta que se respondía con un texto corto. El resultado, una base de datos con muy buena informacioń, pero con una columna de ciudad que tenía varias versiones de cada ciudad, Santiago, Santiago de Chile, Bogotá, Bogotá D.C., bta, Ciudad de México, DF, etcétera. Una cantidad de formas distintas para decir lo mismo. 
 
 
-Para solucionar esto debemos seguir los siguiente pasos. 1. Generar un diccionario. en una nueva hoj de mi archivo excel puedo tomar los valores únicos de la variable en cuestión, en nuestro caso, ciudad.
-
-
 Arreglar datos es complicado, porque muchas veces vienen con errores. Otra tarea abrumadora para los investigadores es codificar o decodificar bases de datos. 
 
 
@@ -236,9 +233,6 @@ Arreglar datos es complicado, porque muchas veces vienen con errores. Otra tarea
 
 
 Qué hacer cuando el sexo es 1 - hombre y 2- mujer, o el nivel educativo es 1 -primaria incompleta, 2 - primaria completa... como en spss, Muchas veces las bases de datos tienen este tipo de codificación que fue estándar en un momento del mundo, para ahorrar espacio en el disco. Pero el almacenamiento se ha abaratado y ahora no es neceario hacer eso. 
-
-
-Para estos casos se necesita un diccionario especial, parecido al anterior, que nos permita entender qué toca reemplazar en donde. Los pasos son los siguientes
 
 
 
@@ -348,9 +342,6 @@ El método recomendado para imputación de datos se llama MICE. Una de las propu
 En detalle, MICE toma cada una de las variables dentro de la base de datos como variable respuesta y mediante una regresión pronostica los valores faltantes a partir de las demás variables. Esto realizado de manera iterativa produce valores que si bien no corresponden de manera precisa a los no observados, sí resultan ser cercanos en términos de pronóstico. 
 
 
-como hacer imputacion de datos con inteligencia artificial.
-
-
 La imputación de datos es importante realizarla de manera responsable. 
 
 
@@ -367,7 +358,13 @@ Normalizar es restar la media y dividir por la desgiación estándar
 ::: {.callout-warning}
 ## Fórmula
 
-$$z = \frac{x - \bar{x}}{S_x}$$
+$$z(x) = \frac{x - \bar{x}}{\widehat{S}_x}$$
+
+Donde:
+
+ - $\bar{x}$ es la media muestral de $\mathbf{x}$.
+
+ - $\widehat{S}_x$ es la desviación estándar muestral de $\mathbf{x}$.
 
 :::
 
@@ -378,7 +375,9 @@ Estandarizar es llevar la variable al intervalo [0,1] o a un intervalo conocido.
 ::: {.callout-warning}
 ## Fórmula
 
-$$z = \frac{x - x_{min}}{x_{max} - x_{min}}$$
+$$z(x) = \frac{x - x_{min}}{x_{max} - x_{min}}$$
+
+Donde $x_{min}$ es el mínimo de $\mathbf{x}$ y $x_{max}$ es el máximo.
 
 :::
 
@@ -389,7 +388,9 @@ El trabajo con rangos tiene varias utilidades importantes. Uniformizar es cambia
 ::: {.callout-warning}
 ## Fórmula
 
-$$u = \frac{n(x_i < x)}{n()}$$
+$$u(x) = \frac{n(\mathbf{x} < x)}{n()}$$
+
+Donde $n(\mathbf{x} < x)$ es la cantidad de valores de $\mathbf{x}$ menores que el valor $x$ y $n()$ es el conteo total.
 
 :::
 
@@ -460,7 +461,10 @@ En análisis cualitativo tenemos este mismo caso. Si tenemos piezas de informaci
 :::
 
 
-El caso contrario es menos frecuente. Sucede casi siempre en procesos de medición que contienen índices e indicadores y se maneja usualmente a nivel univariado y bivariado. 
+El caso contrario es menos frecuente. Se trata de la discretización. Sucede casi siempre en procesos de medición que contienen índices e indicadores y se maneja usualmente a nivel univariado y bivariado. 
+
+
+La discretización ocurre mediante un conjunto finito de umbrales 
 
 
 A nivel univariado, puedo tener una culumna que me indique una propiedad de mi muestra. Esto puede ser un índice, una métrica, una escala o un indicador. Y en ese caso yo puedo dar unos umbrales y generar unos niveles para mi indicador. Usualmente se distribuyen en alto, medio y bajo; pero también puede ser Alto, medio alto, medio bajo y bajo. El cálculod e los umbrales se puede realizar de varias formas, de acuerdo a la distribución de los datos, buscando que todos los niveles queden con la misma cantidad de registros, o según el diseño mismo del indicador. ESto difiere en cada caso que se administra. 
@@ -532,13 +536,6 @@ En una ocasión, una científica social quería hacer un estudio para su tesis p
 
 
 Es muy importante este punto, sobretodo si trabajamos con inteligencia artificial y queremos cargar una tabla de datos en una interfaz conversacional interactiva. 
-
-
-
-### Estructurar data no estructurada
-
-
-NA
 
 
 

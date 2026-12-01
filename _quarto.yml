@@ -26,27 +26,25 @@ book:
   chapters:
     - index.qmd
     # - C99_todo.qmd
-    - part: "preliminares"
+    - part: "Preliminares"
     # - part: C01_cover.qmd
       chapters:
         - caps/C_01.qmd
         - caps/C_02.qmd
-        - caps/C_03.qmd
-        - caps/C_04.qmd
     # - part: C02_cover.qmd
     - part: "Estadística inferencial"
       chapters:
+        - caps/C_03.qmd
+        - caps/C_04.qmd
         - caps/C_05.qmd
         - caps/C_06.qmd
-        - caps/C_07.qmd
-        - caps/C_08.qmd
     - part: "Estadística univariada"
       chapters:
-        - caps/C_09.qmd
-        - caps/C_10.qmd
+        - caps/C_07.qmd
+        - caps/C_08.qmd
     - part: "Estadística bivariada"
       chapters:
-        - caps/C_11.qmd
+        - caps/C_09.qmd
 format:
   html:
     theme: litera

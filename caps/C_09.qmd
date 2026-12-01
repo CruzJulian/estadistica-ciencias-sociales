@@ -1,5 +1,5 @@
 ---
-title: "Variables categóricas"
+title: "Análisis correlacional"
 lang: "es-co"
 ---
 
@@ -7,176 +7,196 @@ lang: "es-co"
 
 
 
-Como vimos, las variables categóricas son aquellas cuyos valores son categorías. Es decir, representan etiquetas, grupos, estados, que en general se ven como palabras. 
+Es posible medir la relación entre dos variables, pero esto depende de qué tipo de variables son. Estas medidas incluyen valores p, que nos permiten generar inferencias. 
+
+
+- Dos variables numéricas; para esto existen eestadísticos que permiten establecer la correlación y darle un valor específico.
+
+
+- Una cuantitativa y una cualitativa
+
+
+- Dos cualitativas
 
 
 
 
-## Frecuencias y proporciones
+## Dos variables numéricas
 
 
 
 
-Para generar estadísticas utilizando estas variables se realizan conteos y proporciones y porcentajes. Se revisa si la distribución es la misma a través de todas las categorías o si hay unas más frecuentes que otras. Se realizan tablas de frecuencias 
+La relación entre dos variables cuantitativas puede ser medida con los siguientes estadísticos. 
+
+
+- Covarianza
+
+
+- Correlación de Pearson
+
+
+- Correlación de Spearman
 
 
 
-### Conteo
+### Covarianza
 
 
-El conteo, que también se denomina frecuencia absoluta, es lo primero que aprendemos. Se cuentan los elementos que pertenecen a cada categoría. 
-
-
-::: {.callout-tip}
-## Ejemplo
-
-**Ejemplo aplicado a las ciencias sociales**: En un estudio sobre preferencias políticas, los encuestados pueden expresar su afinidad por diferentes partidos. Si en una muestra de 500 personas, 150 apoyan el partido A, 200 el partido B y 150 no apoyan a ningún partido, la frecuencia de cada categoría sería: - **Partido A**: 150 - **Partido B**: 200 - **Ninguno**: 150 Este conteo ayuda a determinar cuál es el partido con mayor número de seguidores y, por ende, cuál tiene una posición predominante en la muestra.
-
-:::
-
-
-En general, los conteos no nos dan información por sí solos. Muchas veces no son comparables y sin contexto pueden llegar a ser confusos. Esto se debe a que muchas veces el contexto juega un papel fundamental. 
-
-
-::: {.callout-tip}
-## Ejemplo
-
-Una tabla de conteos muestra los siguientes datos de inciendios: Bogotá 200, Medellín 180, Cartagena 170. Pareciera que medellín y Cartagena tienen menos incendios que bogotá. Pero sin conocer la cantidad total de hogares, es imposible entender lo que sucede.
-
-:::
-
-
-
-### Proporción
-
-
-Cuando dividimos el conteo por el tamaño muestral, tenemos las proporciones. También se denoinan frecuencias relativas. 
-
-
-::: {.callout-tip}
-## Ejemplo
-
-Una tabla de conteos muestra los siguientes datos de inciendios: Bogotá 3%, Medellín 5%, Cartagena 8%. Ahora la interpretación es inmediata. La peor situación es en cartagena, seguido de medellín y Bogotá.
-
-:::
-
-
-En este caso la comparabilidad aumenta y la interpretación es más sencilla. El trabajo con porcentajes es más delicado, puesto que no se comportan de manera intuitiva. 
+La covarianza entre dos variables cuantitativas es un número que crece cuando la relción lineaal entre ellas es mayor. 
 
 
 ::: {.callout-warning}
 ## Fórmula
 
-$$p_i = \frac{\#\text{freq}_i}{n}$$
-Donde: - $p_i$ es la proporción. - $\#\text{freq}_i$ es la frecuencia de la categoría específica ($i$-ésima).- $n$ es el número total de observaciones.
-
-:::
-
-
-::: {.callout-tip}
-## Ejemplo
-
-Para el black Friday la tienda de tecnología definió que todos los productos van con un 20% de descuento. Pero quieren subir los precios en octubre y noviembre para que el descuento real sea 10%. ¿En qué porcentaje deberían subir los precios?
-
-:::
-
-
-::: {.callout-tip}
-## Ejemplo
-
-Supongamos que en una encuesta sobre el uso de redes sociales, se encontró que 320 de 800 personas utilizan redes sociales diariamente. La proporción de usuarios diarios es: $p_{rs} = \frac{320}{800} = 0.40 \text{ o } 40\%$ Este resultado indica que el 40% de los encuestados son usuarios diarios de redes sociales, un hallazgo importante para estudios sobre comportamiento digital y hábitos de consumo en la sociedad.
-
-:::
-
-
-Las proporciones suelen presentarse en porcentajes. Un **porcentaje** es una forma de expresar una fracción o proporción sobre un total de 100, facilitando la comparación y comprensión de datos en contextos variados. Se utiliza ampliamente en estadísticas, finanzas y análisis cuantitativo para representar partes de un todo. La palabra "porcentaje" proviene del latín "per centum," que significa "por cada cien." Su uso se remonta a la antigua Roma, donde los comerciantes y cobradores de impuestos empleaban fracciones y cálculos semejantes al porcentaje moderno para facilitar transacciones y registros contables. A lo largo de los siglos, el concepto se perfeccionó, especialmente durante el Renacimiento, con la expansión del comercio y la necesidad de representar proporciones de forma estandarizada, llevando al símbolo "%" que hoy es universal. 
-
-
-
-### Moda
-
-
-La **moda** es la categoría con mayor frecuencia en un conjunto de datos y representa el valor más común o frecuente. Esta medida es particularmente útil en estudios sociales cuando se analizan características como la ocupación, el nivel de estudios o las opiniones sobre políticas públicas. La moda permite identificar tendencias dominantes o respuestas mayoritarias en la población estudiada. 
-
-
-::: {.callout-tip}
-## Ejemplo
-
-Imaginemos un estudio que investiga la ocupación principal de los trabajadores en una ciudad. Si los datos muestran que, de 1,000 encuestados, 450 trabajan en el sector servicios, 300 en el sector manufacturero y 250 en el sector tecnológico. En este caso la moda es "Sector servicios" Este dato resalta que la ocupación predominante en la muestra es el sector servicios, una observación relevante para estudios de desarrollo económico y planificación urbana.
+$$S_{xy} = \frac{1}{n}\sum\limits_{i = 1}^n (x_i - \overline{x})(y_i - \overline{y})$$
 
 :::
 
 
 
-### Nota sobre variables continuas
+### Correlación de Pearson
 
 
-NA
+Mide la fuerza y la dirección de la relación lineal entre dos variables continuas. Tiene un rango de  -1 a 1, donde 1 indica una relación lineal positiva perfecta, -1 una relación lineal negativa perfecta y 0 ninguna relación lineal. 
 
 
-
-
-## Inferencia destadística en variables categóricas
-
-
-### Intervalo de confianza para una proporción
-
-
-para una proporción también es posible encontrar intervalos de confianza. Se genera un intervalo de confianza analítico 
-
-
-::: {.callout-tip}
-## Ejemplo
-
-Imaginemos que en una encuesta a 500 personas, 320 afirman que prefieren consumir licor a otras drogas. La proporción muestral es: $\hat{p} = \frac{320}{500} = 0.64$
-
-:::
-
-
-El **intervalo de confianza para una proporción** se calcula utilizando la proporción muestral $\hat{p}$ y el error estándar de la proporción. Se utiliza la distribución normal, ya que se asume que la proporción muestral sigue una distribución normal cuando el tamaño de muestra es suficientemente grande. El intervalo de confianza se puede calcular de la siguiente manera: 
+Se basa en la covarianza de las dos variables dividida por el producto de sus desviaciones estándar. Es posible encontrar un valor p para la correlación de pearson. 
 
 
 ::: {.callout-warning}
 ## Fórmula
 
-$$IC = \hat{p} \pm z_{\alpha/2} \sqrt{\frac{\hat{p}(1 - \hat{p})}{n}}$$
+$$\rho_{xy} = \frac{\sum x_iy_i - n\overline{x}\overline{y}}{(n-1)S_xS_y}$$
 
 :::
 
 
-siendo $z_{\alpha/2}$ el cuantil $\alpha/2$ de la distribución normal. 
+Es fácil interpretar con una metáfora. Imaginemos que existen variables que son amigas, otras que son enemigas y otras que son indiferentes o desconocidas entre ellas. Cuando son amigas, las variables se mueven igual, cuando una aument, la otra también. Si son enemigas, se mueven al contrario, si una aumenta la otr disminuye. 
 
 
-::: {.callout-tip}
-## Ejemplo
 
-Si elegimos un nivel de confianza del 95%, $z_{0.025} \approx 1.96$ tenemos $IC = 0.64 \pm 1.96 \sqrt{\frac{0.64 \times (1 - 0.64)}{500}} \approx 0.64 \pm 0.045$. Esto resulta en un intervalo de confianza de (0.595, 0.685). Por lo tanto, el investigador puede estar 95% seguro de que la proporción real de personas que prefieren trabajar desde casa en la población general está entre el 59.5% y el 68.5%.
+### Correlación de Spearman
+
+
+Mide la fuerza y la dirección de la relación monótona (no necesariamente lineal) entre dos variables. Es más flexible que la correlación de Pearson y puede ser utilizada en casos donde la relación no es lineal pero aún sigue una tendencia consistente. 
+
+
+Con un rango de -1 a 1, donde 1 indica una relación monótona positiva perfecta, -1 una relación monótona negativa perfecta y 0 ninguna relación monótona. 
+
+
+::: {.callout-warning}
+## Fórmula
+
+$$\rho = 1 - \frac{6\sum D^2}{n(n^2 - 1)}$$
 
 :::
 
 
-sacar el intervalo de confianza para la proporción con la IA
+donde D es la diferencia entre los correspondientes estadísticos de orden de x - y. N es el número de parejas de datos. 
 
 
 
-### Prueba de una sola proporción
+### Prueba de permutaciones
 
 
-NA
+NA 
+
+
+NA 
+
+
+NA 
+
+
+NA 
+
+
+NA 
+
+
+NA 
+
+
+NA 
+
+
+NA 
 
 
 
-### Prueba de dos proporciones
+
+## Una variable numérica y otra categórica
 
 
-NA
+
+
+En ocasiones queremos encontra la correlación entre una variable numérica y una categórica. 
 
 
 
-### Pruebas de permutaciones para la proporción
+### Elementos gráficos
 
 
-NA
+Para visualizar la correlación entre una variable numérica y una categórica, se pueden utilizar diversos elementos gráficos: 
+
+
+**Diagramas de caja (boxplots)**: Muestran la distribución de la variable numérica para cada categoría de la variable categórica. 
+
+
+**Gráficos de barras**: Representan la media o mediana de la variable numérica para cada categoría de la variable categórica. 
+
+
+
+### Anova
+
+
+El análisis de la varianza es una técnica estadística utilizada para comparar las medias de tres o más grupos y determinar si al menos uno de los grupos es significativamente diferente. 
+
+
+**ANOVA de una vía**: Examina el efecto de una sola variable independiente (factores) sobre la variable dependiente. 
+
+
+**ANOVA de más vías**: Examina el efecto de dos variables independientes sobre la variable dependiente, y sus interacciones. 
+
+
+ANOVA es un procedimiento dentro del modelamiento estadístico. Tiene p-valores y es también una prueba de hipótesis. 
+
+
+
+### Test Kruskal-Wallis
+
+
+El test de Kruskal-Wallis es una prueba no paramétrica utilizada para comparar las medianas de tres o más grupos independientes. Es una alternativa al ANOVA cuando los supuestos de normalidad no se cumplen. 
+
+
+Ideal para datos ordinales o cuando la variable numérica no sigue una distribución normal. Esta prueb no está diseñada para admitir una o mś vías. 
+
+
+
+### Prueba de permutaciones
+
+
+NA 
+
+
+NA 
+
+
+
+
+## Asociación categórica - categórica
+
+
+### Tablas de contingencia
+
+
+Tablas que muestran la frecuencia de las combinaciones de dos variables categóricas. Permiten observar la relación entre las variables categóricas. Ayudan a visualizar y analizar la dependencia entre variables categóricas. Los valores de una tabla de contingencia pueden ser objeto de análisis en una prueba de hipṕtesis, como la prueba chi cuadrado o la prueba exact de fisher 
+
+
+Prueba estadística que evalúa si existe una asociación significativa entre dos variables categóricas. Compara las frecuencias observadas en la tabla de contingencia con las frecuencias esperadas bajo la hipótesis nula de independencia. Determina si hay una relación significativa entre las variables categóricas. 
+
+
+Prueba estadística utilizada para determinar la asociación entre dos variables categóricas en tablas de contingencia de 2x2, especialmente cuando las frecuencias esperadas son pequeñas. Proporciona una alternativa más precisa a la prueba de chi cuadrado cuando los tamaños de muestra son pequeños. 
 
 
 

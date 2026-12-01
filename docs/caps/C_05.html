@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>6&nbsp; Epistemología de la inferencia estadística – Estadística para Ciencias Sociales</title>
+<title>6&nbsp; Estimación – Estadística para Ciencias Sociales</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -71,6 +71,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -84,7 +113,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../caps/C_05.html">Estadística inferencial</a></li><li class="breadcrumb-item"><a href="../caps/C_05.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Epistemología de la inferencia estadística</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../caps/C_03.html">Estadística inferencial</a></li><li class="breadcrumb-item"><a href="../caps/C_05.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimación</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -118,7 +147,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">preliminares</span></a>
+ <span class="menu-text">Preliminares</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -136,18 +165,6 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Los datos y su preparación</span></span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../caps/C_03.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Uso de inteligencia artificial</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../caps/C_04.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Un breve ensayo sobre distribuciones</span></span></a>
-  </div>
-</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -161,26 +178,26 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../caps/C_03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Epistemología de la inferencia estadística</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../caps/C_04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Muestreo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../caps/C_05.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Epistemología de la inferencia estadística</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimación</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../caps/C_06.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Muestreo</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../caps/C_07.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Estimación</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../caps/C_08.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Pruebas de hipótesis</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Pruebas de hipótesis</span></span></a>
   </div>
 </li>
       </ul>
@@ -196,14 +213,14 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../caps/C_09.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Variables categóricas</span></span></a>
+  <a href="../caps/C_07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Variables categóricas</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../caps/C_10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Variables numéricas</span></span></a>
+  <a href="../caps/C_08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Variables numéricas</span></span></a>
   </div>
 </li>
       </ul>
@@ -219,8 +236,8 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../caps/C_11.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Análisis correlacional</span></span></a>
+  <a href="../caps/C_09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Análisis correlacional</span></span></a>
   </div>
 </li>
       </ul>
@@ -235,27 +252,27 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Tabla de contenidos</h2>
    
   <ul>
-  <li><a href="#los-antiguos-griegos-y-la-deducción" id="toc-los-antiguos-griegos-y-la-deducción" class="nav-link active" data-scroll-target="#los-antiguos-griegos-y-la-deducción"><span class="header-section-number">6.1</span> Los antiguos griegos y la deducción</a>
+  <li><a href="#contexto" id="toc-contexto" class="nav-link active" data-scroll-target="#contexto"><span class="header-section-number">6.1</span> Contexto</a>
   <ul class="collapse">
-  <li><a href="#sócrates-y-la-mayeutica" id="toc-sócrates-y-la-mayeutica" class="nav-link" data-scroll-target="#sócrates-y-la-mayeutica"><span class="header-section-number">6.1.1</span> Sócrates y la mayeutica</a></li>
-  <li><a href="#platón-y-la-dialéctica" id="toc-platón-y-la-dialéctica" class="nav-link" data-scroll-target="#platón-y-la-dialéctica"><span class="header-section-number">6.1.2</span> Platón y la dialéctica</a></li>
-  <li><a href="#aristóteles-y-la-lógica" id="toc-aristóteles-y-la-lógica" class="nav-link" data-scroll-target="#aristóteles-y-la-lógica"><span class="header-section-number">6.1.3</span> Aristóteles y la lógica</a></li>
-  <li><a href="#el-silogismo" id="toc-el-silogismo" class="nav-link" data-scroll-target="#el-silogismo"><span class="header-section-number">6.1.4</span> El silogismo</a></li>
-  <li><a href="#pensamiento-deductivo" id="toc-pensamiento-deductivo" class="nav-link" data-scroll-target="#pensamiento-deductivo"><span class="header-section-number">6.1.5</span> Pensamiento deductivo</a></li>
+  <li><a href="#población" id="toc-población" class="nav-link" data-scroll-target="#población"><span class="header-section-number">6.1.1</span> Población</a></li>
+  <li><a href="#muestra" id="toc-muestra" class="nav-link" data-scroll-target="#muestra"><span class="header-section-number">6.1.2</span> Muestra</a></li>
   </ul></li>
-  <li><a href="#el-novum-organum-de-bacon" id="toc-el-novum-organum-de-bacon" class="nav-link" data-scroll-target="#el-novum-organum-de-bacon"><span class="header-section-number">6.2</span> El Novum Organum de Bacon</a>
+  <li><a href="#conceptos-iniciales" id="toc-conceptos-iniciales" class="nav-link" data-scroll-target="#conceptos-iniciales"><span class="header-section-number">6.2</span> Conceptos iniciales</a>
   <ul class="collapse">
-  <li><a href="#la-deducción-contra-la-inducción" id="toc-la-deducción-contra-la-inducción" class="nav-link" data-scroll-target="#la-deducción-contra-la-inducción"><span class="header-section-number">6.2.1</span> La deducción contra la inducción</a></li>
-  <li><a href="#el-cisne-negro" id="toc-el-cisne-negro" class="nav-link" data-scroll-target="#el-cisne-negro"><span class="header-section-number">6.2.2</span> El cisne negro</a></li>
+  <li><a href="#parámetro" id="toc-parámetro" class="nav-link" data-scroll-target="#parámetro"><span class="header-section-number">6.2.1</span> Parámetro</a></li>
+  <li><a href="#estimador" id="toc-estimador" class="nav-link" data-scroll-target="#estimador"><span class="header-section-number">6.2.2</span> Estimador</a></li>
   </ul></li>
-  <li><a href="#fisher-neyman-pearson" id="toc-fisher-neyman-pearson" class="nav-link" data-scroll-target="#fisher-neyman-pearson"><span class="header-section-number">6.3</span> Fisher, Neyman, Pearson</a>
+  <li><a href="#estimación-puntual" id="toc-estimación-puntual" class="nav-link" data-scroll-target="#estimación-puntual"><span class="header-section-number">6.3</span> Estimación puntual</a>
   <ul class="collapse">
-  <li><a href="#las-reglas-para-hacer-inducción" id="toc-las-reglas-para-hacer-inducción" class="nav-link" data-scroll-target="#las-reglas-para-hacer-inducción"><span class="header-section-number">6.3.1</span> Las reglas para hacer inducción</a></li>
-  <li><a href="#inferencia-estadística" id="toc-inferencia-estadística" class="nav-link" data-scroll-target="#inferencia-estadística"><span class="header-section-number">6.3.2</span> Inferencia estadística</a></li>
+  <li><a href="#estimación-puntual-1" id="toc-estimación-puntual-1" class="nav-link" data-scroll-target="#estimación-puntual-1"><span class="header-section-number">6.3.1</span> Estimación puntual</a></li>
+  <li><a href="#estimadores-y-parámetros" id="toc-estimadores-y-parámetros" class="nav-link" data-scroll-target="#estimadores-y-parámetros"><span class="header-section-number">6.3.2</span> Estimadores y parámetros</a></li>
+  <li><a href="#ley-de-los-grandes-números" id="toc-ley-de-los-grandes-números" class="nav-link" data-scroll-target="#ley-de-los-grandes-números"><span class="header-section-number">6.3.3</span> Ley de los grandes números</a></li>
+  <li><a href="#consistencia" id="toc-consistencia" class="nav-link" data-scroll-target="#consistencia"><span class="header-section-number">6.3.4</span> Consistencia</a></li>
   </ul></li>
-  <li><a href="#el-concepto-de-medición" id="toc-el-concepto-de-medición" class="nav-link" data-scroll-target="#el-concepto-de-medición"><span class="header-section-number">6.4</span> El concepto de medición</a>
+  <li><a href="#estimación-por-intervalo" id="toc-estimación-por-intervalo" class="nav-link" data-scroll-target="#estimación-por-intervalo"><span class="header-section-number">6.4</span> Estimación por intervalo</a>
   <ul class="collapse">
-  <li><a href="#medición" id="toc-medición" class="nav-link" data-scroll-target="#medición"><span class="header-section-number">6.4.1</span> Medición</a></li>
+  <li><a href="#precisión-y-exactitud" id="toc-precisión-y-exactitud" class="nav-link" data-scroll-target="#precisión-y-exactitud"><span class="header-section-number">6.4.1</span> Precisión y exactitud</a></li>
+  <li><a href="#construccion-de-los-intervalos-de-confianza" id="toc-construccion-de-los-intervalos-de-confianza" class="nav-link" data-scroll-target="#construccion-de-los-intervalos-de-confianza"><span class="header-section-number">6.4.2</span> Construccion de los intervalos de confianza</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -263,9 +280,9 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../caps/C_05.html">Estadística inferencial</a></li><li class="breadcrumb-item"><a href="../caps/C_05.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Epistemología de la inferencia estadística</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../caps/C_03.html">Estadística inferencial</a></li><li class="breadcrumb-item"><a href="../caps/C_05.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimación</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Epistemología de la inferencia estadística</span></h1>
+<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Estimación</span></h1>
 </div>
 
 
@@ -282,31 +299,11 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>El objetivo de la ciencia es el descubrimiento de verdades generales. Los hechos particulares, por supuesto, son fundamentales, pero una simple recopilación de hechos no constituye una ciencia. Al terminar esta sección, podremos reconocer que gran parte de la estadística está orientada a reconciliar dos mundos. Lo que se ve y lo que no se ve. Los casos individuales como parte de un sistema. Las apreciaciones basadas en evidencia que se reconocen como reglas del entonro. Es importante plantearlo así, porque este es el centro de la estadística.</p>
-<p>En ciencias sociales, por norma general, no es posible generar escenarios experimentales. Los países, las sociedades, las civilizaciones no se pueden meter en un frasco. No podemos poner en un país cualquiera una guerra civil y luego ver qué sucede si hay una recesión económica en la mitad de esta guerra. Esto ha generado una crítica desde las ciencias baturales, donde sí se puede experimentar la mayoría de las veces.</p>
-<p>En ciencias sociales casi siempre estamos observando lo que ocurre. No poniendo las condiciones sino esperando a que ocurra algo para poder ver cómo se desenvuelve. En ese sentido, las ciencias sociales se parecen a la astronomía. Que no se puedan meter los planetas en una botella no hace que la astronomía deje de cer conocimiento científico.</p>
-<p>Uno de los métodos de razonamiento empleados hoy en día en estadística y en las ciencias en general es la inferencia, y sus raíces se hallan profundamente en la filosofía clásica y en el desarrollo del método científico moderno. Por ello, para comprender cómo surgió la inferencia estadística y en qué se fundamenta, es necesario entender primero sus bases epistemológicas.</p>
-<section id="los-antiguos-griegos-y-la-deducción" class="level2" data-number="6.1">
-<h2 data-number="6.1" class="anchored" data-anchor-id="los-antiguos-griegos-y-la-deducción"><span class="header-section-number">6.1</span> Los antiguos griegos y la deducción</h2>
-<section id="sócrates-y-la-mayeutica" class="level3" data-number="6.1.1">
-<h3 data-number="6.1.1" class="anchored" data-anchor-id="sócrates-y-la-mayeutica"><span class="header-section-number">6.1.1</span> Sócrates y la mayeutica</h3>
-<p>Sócrates fue de los primeros en cuenstionar los métodos implementados para la búsqueda de la verdad. El método mayéutico consistía en formular preguntas para ayudar a su interlocutor a descubrir conocimientos por sí mismo, partiendo de sus propias creencias y explorando las inconsistencias en sus respuestas.</p>
-<p>El ejercicio de definir el tema, indagar al respecto, construir lo esencial y lo accidental, y llegar a la contradicción partiendo de la ignorancia, es un método preliminar al que hopy tenemios y sienta las bases para el trabajo posterior.</p>
-</section>
-<section id="platón-y-la-dialéctica" class="level3" data-number="6.1.2">
-<h3 data-number="6.1.2" class="anchored" data-anchor-id="platón-y-la-dialéctica"><span class="header-section-number">6.1.2</span> Platón y la dialéctica</h3>
-<p>Alumno de Sócrates, Platón crea el método dialéctico.</p>
-<p>Con este método construye la república y muchos otros de los grandes tomos en los que se fundamenta la filosofía actual.</p>
-</section>
-<section id="aristóteles-y-la-lógica" class="level3" data-number="6.1.3">
-<h3 data-number="6.1.3" class="anchored" data-anchor-id="aristóteles-y-la-lógica"><span class="header-section-number">6.1.3</span> Aristóteles y la lógica</h3>
-<p>La sistematización del conocimiento en forma de premisas y conclusiones genera el método deductivo que Aristóteles deniminó Lógica.</p>
-<p>Pasamos de indagar al rededor de un concepto a generar nuevo conocimiento sobre el mismo a partir de sus propiedades más básicas. Las reglas que permiten deducir las conclusiones a partir de las premisas esas reglas son la lógica. El objeto de estudio de la lógica es la validez del pensamiento,</p>
-</section>
-<section id="el-silogismo" class="level3" data-number="6.1.4">
-<h3 data-number="6.1.4" class="anchored" data-anchor-id="el-silogismo"><span class="header-section-number">6.1.4</span> El silogismo</h3>
-<p>Uno de los aportes más significativos de aristóteles es el silogismo. Se trata de una estructura de premisas que llevan a una conclusión. Esta estructura es el fundamento del pensamieno deductivo.</p>
-<p>La deducción es, entonces, la generacioń de conclusiones a partir de premisas utilizando reglas lógicas.</p>
+<section id="contexto" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="contexto"><span class="header-section-number">6.1</span> Contexto</h2>
+<section id="población" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="población"><span class="header-section-number">6.1.1</span> Población</h3>
+<p>La <strong>población</strong> se refiere al conjunto completo de individuos, elementos o unidades que comparten una característica particular que se está estudiando. Es el conjunto completo sobre el que quermos conversar.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -317,65 +314,234 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>El ejemplo clásico, empleado por el mismo Aristóteles, está compuesto por las siguientes premisas: (a) Todos los hombres son mortales. (b) Sócrates es un hombre. Y supone, como conclusión, que: (c) Sócrates es mortal.</p>
+<p>Por ejemplo, si estamos interesados en el ingreso anual de todos los empleados de una empresa, la población sería todos los empleados.</p>
+</div>
+</div>
+<p>En la inferencia estadística, es crucial definir claramente la población para poder aplicar métodos de muestreo adecuados y realizar estimaciones precisas. Delimitar la población es el primer paso que se realiza al diseñar un estudio.</p>
+<p>Para definir claramente la población, muchas veces vamos a utilizar los criterios de inclusión. Se trata de una serie de condiciones que deben cumplir los individuos para pertenecer a la población.</p>
+<p>También existen los criterios de eexclusión, son condiciones que identifican a los individuos que no deben pertenecer a la población.</p>
+<p>Es importante tener en cuenta que los criterios de inclusioń y exclusión se aplican a la población, no a la muestra.</p>
+</section>
+<section id="muestra" class="level3" data-number="6.1.2">
+<h3 data-number="6.1.2" class="anchored" data-anchor-id="muestra"><span class="header-section-number">6.1.2</span> Muestra</h3>
+<p>Una <strong>muestra</strong> es un subconjunto de elementos extraídos de una población. La muestra se utiliza para realizar estimaciones sobre la población completa sin necesidad de medir a todos sus miembros</p>
+<p>la calidad de la muestra son fundamentales para asegurar que las inferencias realizadas sean precisas y representativas.</p>
+<p>como ya se vio Una muestra puede ser aleatoria, estratificada o por conveniencia, dependiendo del método utilizado para su selección. El diseño muestral es la herramienta para garantizar una muestra representativa.</p>
+<p>Y esto no aplica solamente para métodos cuantitativos. En general, la información recolectada será representativa solamente con un buen diseño muestral. Incluso en un estudio cualitativo.</p>
+</section>
+</section>
+<section id="conceptos-iniciales" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="conceptos-iniciales"><span class="header-section-number">6.2</span> Conceptos iniciales</h2>
+<p>Iniciamos por los conceptos que son fundamentales para entender la estimación en inferencia estadística. Estos conceptos ayudan a diferenciar entre la población y la muestra, así como a identificar las características numéricas que se desea estimar.</p>
+<section id="parámetro" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="parámetro"><span class="header-section-number">6.2.1</span> Parámetro</h3>
+<p>Un <strong>parámetro</strong> es un valor numérico que describe una característica específica de una población completa. Debe ser numérico, para que se pueda modelar mediante las herramientas matemáticas y debe corresponder a toda la población, sin excepción. El problema fundamental de la estadística es que no se conocen los parámetros. Dado que los parámetros se refieren a poblaciones enteras, son constantes, pero, en la práctica, generalmente son desconocidos. Por lo tanto, se necesita recurrir a métodos estadísticos para estimarlos a partir de muestras.</p>
+<p>Ejemplos incluyen la media poblacional (μ), la varianza poblacional (σ²) o la proporción poblacional (P). Cuando entramos en el terreno bivariado tenemos que el parámetro es la covarianza y la correlación. O en caso de un modelo, los coeficientes del mismo y los pesos de dlas variables son parámetros.</p>
+<p>Cuando las variables son categóricas admiten parámetros como proporcion y porcentaje, cuando son numéricas admiten como parámetros el total, el promedio, la varianza la desviación estándar.</p>
+<p>Los proceoss estadísticos en general tienen como norte la estimación de unos parámetros. Sea a nivel univariado, bivariado o multivariado o de modelamiento, siempre estamos esperando estimar parámetros.</p>
+</section>
+<section id="estimador" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="estimador"><span class="header-section-number">6.2.2</span> Estimador</h3>
+<p>Un <strong>estimador</strong> es una regla o fórmula utilizada para aproximar un parámetro poblacional a partir de los datos muestrales.</p>
+<p>Un estimador es una variable aleatoria y, por lo tanto, puede variar de una muestra a otra. Los estimadores se utilizan para hacer inferencias sobre la población. Es decir, la generalización del valor del estimador desde la meustra hacia la población es la infereencia estadística. La pregunta es, qué tanto se diferencia el estimador del parámetro.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>ejemplos comunes incluyen la media muestral <span class="math inline">\(\bar{x}\)</span> y la proporción muestral <span class="math inline">\(\hat{p}\)</span>.</p>
+</div>
+</div>
+<p>Entonces, en nuestra lógica de inferencia, podemos decir que el esstimador es lo que se ve, lo tangible, lo accesible y el parámetro, aunque sabemos que existe, no lo podemos ver ni calcular; a menos que tengamos acceso a toda la poblacioń.</p>
+<p>La calidad de un estimador se evalúa en función de sus propiedades, como la consistencia y la unbiasedness (inexistencia de sesgo).</p>
+</section>
+</section>
+<section id="estimación-puntual" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="estimación-puntual"><span class="header-section-number">6.3</span> Estimación puntual</h2>
+<section id="estimación-puntual-1" class="level3" data-number="6.3.1">
+<h3 data-number="6.3.1" class="anchored" data-anchor-id="estimación-puntual-1"><span class="header-section-number">6.3.1</span> Estimación puntual</h3>
+<p>La <strong>estimación puntual</strong> se refiere al uso de un solo valor, calculado a partir de la muestra, para estimar un parámetro desconocido de la población.</p>
+<p>Este enfoque proporciona una respuesta única a la pregunta de interés, pero no informa sobre la precisión de la estimación.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Por ejemplo, la media muestral <span class="math inline">\(\bar{x}\)</span> es una estimación puntual de la media poblacional (μ).</p>
+</div>
+</div>
+<p>El concepto de precisión hace referencia a qué tan diferentes pueden ser los valores del estimador cuando son obtenidos de diferentes muestras.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>*Media muestral:<strong> Se toma una muestra de los ingresos anuales de 100 hogares de una comunidad. La media de estos ingresos en la muestra es de $50,000. Este valor se utiliza como una </strong>estimación puntual** de la media de los ingresos por hogar de toda la comunidad.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Proporción muestral:</strong> En una encuesta realizada a 500 jóvenes de una universidad, 320 afirman que prefieren informarse a través de redes sociales. La proporción muestral es <span class="math inline">\(\hat{p} = \frac{320}{500} = 0.64\)</span>, lo cual es una <strong>estimación puntual</strong> de la proporción real de personas que prefieren el trabajo remoto en la población de jóvenes de esta universidad.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Desviación estándar:</strong> Una muestra de 50 estudiantes tiene una varianza de puntajes en un examen de 8 puntos. Este valor se utiliza como una <strong>estimación puntual</strong> de la varianza de los puntajes en la población completa de estudiantes.</p>
 </div>
 </div>
 </section>
-<section id="pensamiento-deductivo" class="level3" data-number="6.1.5">
-<h3 data-number="6.1.5" class="anchored" data-anchor-id="pensamiento-deductivo"><span class="header-section-number">6.1.5</span> Pensamiento deductivo</h3>
-<p>De estas reglas generales del silogismo es posible extraer unas características propias de la deducción, a saber, que en este tipo de razonamiento la conclusión se deriva de las premisas y su conclusión no puede exceder la extensión o cantidad de ninguna de sus premisas. Este aspecto supone una enorme restricción en su uso dentro de la argumentación científica, a menos que se haga referencia a verdades formales, como en el caso de la matemática.</p>
-<p>Un ejemplo del uso del método deductivo es el segundo libro más editado de la historia, <em>Los Elementos</em> de Euclides, que organiza el conocimiento geométrico mediante un sistema axiomático. En este texto, Euclides parte de unos pocos postulados y axiomas fundamentales, a partir de los cuales deduce rigurosamente una serie de teoremas y proposiciones.</p>
-<p>Otros ejemplos son <em>Ética demostrada según el orden geométrico</em> de Spinoza y <em>Philosophiæ Naturalis Principia Mathematica</em> de Isaac Newton. En la <em>Ética</em>, Spinoza estructura su filosofía siguiendo el estilo geométrico de Euclides, utilizando definiciones, axiomas y proposiciones para desarrollar sus ideas sobre la naturaleza de Dios, la mente y la moralidad. Por su parte, en los <em>Principia Mathematica</em>, Newton aplica un razonamiento deductivo para establecer las leyes del movimiento y la gravitación universal, partiendo de principios fundamentales y llegando a conclusiones que explican fenómenos físicos observables.</p>
+<section id="estimadores-y-parámetros" class="level3" data-number="6.3.2">
+<h3 data-number="6.3.2" class="anchored" data-anchor-id="estimadores-y-parámetros"><span class="header-section-number">6.3.2</span> Estimadores y parámetros</h3>
+<p>Entonces, podemos observar la relación entre la población y la muestra. La población es el total del universo que queremos investigar, pero no podemos acceder a ella, mientras que la muestra son los datos que recoelectamos, que tenemos a nuestro cuidado.</p>
+<p>Así mismo, el parámetro es una cantidad que nos da información sobre los fenómenos que estudiamos, pero no podemos calcularlo. Mientras que el estimador es una aproximación al parámetro. Esta aproximacion mejora según varias condiciones que veremos a continuación.</p>
+<p>El estimador persigue al parámetro, esa es la metáfora que tenemos en nuestar mente. Siempre debemos observar si el estimador es suficienremente cercano al parámetro.</p>
+<p>Como no conocemos el parámetro, nunca podemos saber si el estimador es igual o diferente al parámetro, pero varias herramientas estadísticas nos ayudan a intuir la diferencia entre el parámetro y el estimador, aún sin conocer el primero. Esta diferencia entre el parámetro y el estimador la vamos a denominar error de estimación, y sobre este vamos a hablar más adelante, porque es uno de los temas más estudiadoes en la estadística.</p>
+<p>Una forma de hacer inferencia es generalizar los estimadores y decir que son cercanos a los parámetros.</p>
+</section>
+<section id="ley-de-los-grandes-números" class="level3" data-number="6.3.3">
+<h3 data-number="6.3.3" class="anchored" data-anchor-id="ley-de-los-grandes-números"><span class="header-section-number">6.3.3</span> Ley de los grandes números</h3>
+<p>La <strong>Ley de los Grandes Números</strong> es un principio fundamental en la teoría de la probabilidad que establece que, a medida que aumenta el tamaño de una muestra, la media muestral <span class="math inline">\(\bar{x}\)</span> se acercará a la media poblacional (μ) de la población de la que se extrajo la muestra.</p>
+<p>Esta ley se basa en la idea de que las fluctuaciones aleatorias tienden un equilibrio, dejando al descubierto las tendencias a medida que los tamaños poblacionales aumentan, lo que resulta en una estimación más precisa del parámetro poblacional.</p>
+<p><strong>Ley débil de los grandes números</strong>: Establece que, para cualquier valor ε positivo, la probabilidad de que la media muestral se desvíe de la media poblacional en más de ε tiende a cero a medida que el tamaño de la muestra (n) aumenta. Es decir, la media muestral se convierte en un estimador consistente de la media poblacional.</p>
+<p><strong>Ley fuerte de los grandes números</strong>: Afirmación más fuerte que la versión débil, establece que la media muestral converge casi seguramente a la media poblacional a medida que n tiende al infinito. Esto significa que, con una probabilidad de 1, la media muestral se aproximará a la media poblacional a medida que se tomen más y más muestras.</p>
+<p>Salvo detalles muy técnicos, en ambos casos la conclusión es la misma. El estimador de la media persigue a su parámetro. Esto, de manera intuitiva, nos permite ver el trabajo de los matemáticos y los estadísticos: establecer cuáles son las condiciones para que un estimador persiga a su parámetro. También preguntarnos. Será que hay estimadores o parámetros que están desacoplados?</p>
+<p>La Ley de los Grandes Números es fundamental en estadística y asegura que los resultados obtenidos de las muestras se volverán más representativos de la población a medida que se aumente el tamaño de la muestra, lo que permite realizar inferencias más confiables sobre la población completa.</p>
+</section>
+<section id="consistencia" class="level3" data-number="6.3.4">
+<h3 data-number="6.3.4" class="anchored" data-anchor-id="consistencia"><span class="header-section-number">6.3.4</span> Consistencia</h3>
+<p>Que la media muestral converge a la media poblacional está garantizado por la ley de los grandes números en sus versiones débil y fuerte. Pero qué pasa con otros estimadores? Sí tienen las mismas propiedades?</p>
+<p>Resulta que no todos, pero sí algunos. Se llaman consistentes. Un <strong>estimador puntual</strong> es <strong>consistente</strong> si, a medida que el tamaño de la muestra aumenta, la estimación se aproxima cada vez más al verdadero parámetro poblacional. Es decir, hay una clase especial de estimadores que sí persiguen a los parámetros. Esto los estadísticos lo han estudiado por años y representa una de las dificultades más fuertes al momento de crear nuevos modelos y algoritmos.</p>
+<p>Todos los estimadores presentados en este libro son consistentes, entonces no vamos a tener problemas de consistencia. Vamos a poder trabajar tranquilos sobre nuestras conclusiones, ya que los estimadores presentados han sido estudiados por estadísticos y matemáticos.</p>
+<p>Esta propiedad es crucial porque asegura que con muestras más grandes, nuestras estimaciones se vuelven más precisas y confiables, reduciendo la variabilidad y el error de estimación.</p>
 </section>
 </section>
-<section id="el-novum-organum-de-bacon" class="level2" data-number="6.2">
-<h2 data-number="6.2" class="anchored" data-anchor-id="el-novum-organum-de-bacon"><span class="header-section-number">6.2</span> El Novum Organum de Bacon</h2>
-<p>En el siglo XVII, Francis Bacon introdujo un enfoque revolucionario en su obra <em>Novum Organum</em>, defiende la inducción como el método verdadero frente a la deducción. Los científicos deben construir reglas generales a partir de casos observados.</p>
-<section id="la-deducción-contra-la-inducción" class="level3" data-number="6.2.1">
-<h3 data-number="6.2.1" class="anchored" data-anchor-id="la-deducción-contra-la-inducción"><span class="header-section-number">6.2.1</span> La deducción contra la inducción</h3>
-<p>Bacon se aleja de Aristóteles y del pensamiento deductivo porque lo encuentra estéril.</p>
-<p>La verdad está ligada a los sentidos y de allí se extraen los principios que dan paso a la construcción científica. De las caracterísiticas comunes de muchos casos se generan unos principios generales que construyen poco a poco el cuerpo de una disciplina científica.</p>
-<p>En su momento este pensamiento es una innovación radical en las formas que occidente desarrollaba para conocer el mundo. El contexo histórico nos muestra esto.</p>
-<p>una revaloración del procedimiento inductivo y por un cuestionamiento radical del modelo deductivo propio del silogismo. No obstante, la observación de los casos particulares también debe ser depurada de los prejuicios que constantemente acechan al conocimiento y que Bacon describe minuciosamente en su doctrina de los ídolos.</p>
+<section id="estimación-por-intervalo" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="estimación-por-intervalo"><span class="header-section-number">6.4</span> Estimación por intervalo</h2>
+<section id="precisión-y-exactitud" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1" class="anchored" data-anchor-id="precisión-y-exactitud"><span class="header-section-number">6.4.1</span> Precisión y exactitud</h3>
+<p>En todo este viaje, hemos visto como una de las tareass mas importantes de la estadística es modelar lo que no observamos a partir de lo que observamos.</p>
+<p>Dentro de esto, tenemos que pensar en el problema del muestreo.</p>
+<p>Como vimos antes, el problema del muestreo es que al trabajar muestras distintas de la misma población, probablemente se obtengan resultados distintos. El estudio de este fenómeno nos va a llevar a dos conceptos adicionales, que nos ayudan a entender la inferencia.</p>
+<p>La precisión, se pregunta por la diferencia que hay entre las muestras posibles. Si yo tomo miles de muestras de mi población, qué tan diferentes son los estadísticos que puedo obtener de ellas. Esta diferencia se puede medir.</p>
+<p>La exactitud, por otro lado, hace referencia a que, entre todas las muesras que yo tomo, los resultados sí sean parecidos al parámetro, o sea al resultado de la poblacioń.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Los dos conceptos suelen sucitar confusión entre los estudiantes. Pero muchas veces s epueden resolver fácil con un ejemplo. Una vez me encontré a Shakira en un avión, y le pedí una selfie. Ella, cansada de que le pidan estas cosas, me puso una condición; que tenía que adivinar la edad de su perro, si la edad que yo decía no correspondía con la realidad, no habría foto ni nada. Yo le dije que estaba bien, pero que en vez de darle un número le daba un rango. Ella no se opuso, acto seguido le dije que su perro tenía entre 0 y 25 años. Una señora que era testigo de la conversación, irrumpió, diciendo que yo era un tramposo. Pero le dije que ella pidió exactitud, no precisión. Al final me desperté, todo fue un suelño.</p>
+</div>
+</div>
+<p>La <strong>precisión</strong> se refiere a la consistencia y reproducibilidad de las mediciones. Una medición es precisa si el rsultado con distintas muestras son cercanas entre sí, independientemente de si son correctas o no.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Los diseñadores de máquinas dan las medidas en milímetros. Esto da una mayor precisión a los componentes. Los errores, cuando los hay son de milímetros. Si los componentes tuvieran las medidas en centímetros, habría menos precisión.</p>
+</div>
+</div>
+<p>La <strong>exactitud</strong>, por otro lado, se refiere a cuán cerca está una medición del valor verdadero o del objetivo. Una medición es exacta si se aproxima al valor real. Lo que se evalúa es si está diciendo la verdad o no.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Los abogados necesitan establecer los hechos verídicos en sus procesos. Incluso si no se tienen detalles, los hechos relatados deben ser verificables.</p>
+</div>
+</div>
+<p>La precisión y exactitud son cruciales en la estadística y en el diseño de investigaciones. Una alta precisión en los resultados es deseable, pero no es suficiente por sí sola. Si los datos son precisos pero no exactos, las conclusiones extraídas pueden ser engañosas y llevar a decisiones erróneas.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Imagina dos dos imágenes. En la primera imagen se muestra el dibujo de un niño sobre los animales de la granja. La segunda imagen se muestra una foto de unas plantas de la granja. Cada una de estas imágenes tiene un subtítulo que dice “Animales de la granja”. Ahora dime, hay una imagen inexacta y otra imprecisa. Sabrías distingir cuál es cual?</p>
+</div>
+</div>
 </section>
-<section id="el-cisne-negro" class="level3" data-number="6.2.2">
-<h3 data-number="6.2.2" class="anchored" data-anchor-id="el-cisne-negro"><span class="header-section-number">6.2.2</span> El cisne negro</h3>
-<p>Los desarrollos de Bacon fueron integrados en un mundo que daba por cierto el conocimiento científico, de manera permanente e inamovible. La crítica al pensamiento inductivo era clara, es posible que las reglas concebidas a partir de casos sean falsas en el futuro si se descubren otros casos que no las sigan.</p>
-<p>El descubrimiento de un cisne negro representa este riesgo. En el momento en que hay cisnes negros en australia, la afirmación todos los cisnes son blancos” pasa a ser falsa. ESto deja obsoletos los lobros de ciencia y genera discusión frente al método científico.</p>
-</section>
-</section>
-<section id="fisher-neyman-pearson" class="level2" data-number="6.3">
-<h2 data-number="6.3" class="anchored" data-anchor-id="fisher-neyman-pearson"><span class="header-section-number">6.3</span> Fisher, Neyman, Pearson</h2>
-<p>El método inductivo genera riesgos que no son fáciles de contener. cConfomre pasa el tiempo, se hace más difícil abordar problemas que pueden tener variabilidad en sus casos.</p>
-<section id="las-reglas-para-hacer-inducción" class="level3" data-number="6.3.1">
-<h3 data-number="6.3.1" class="anchored" data-anchor-id="las-reglas-para-hacer-inducción"><span class="header-section-number">6.3.1</span> Las reglas para hacer inducción</h3>
-<p>La inferencia estadística nace de un conjunto de buenas prácticas orientadas a garantizar que el conocimiento de muchos casos se pudiera resumir en unas cuantas reglas.</p>
-<p>En la estadística moderna, Ronald A. Fisher, Jerzy Neyman y Egon Pearson fueron fundamentales para estructurar las <strong>reglas para hacer inducción</strong>. Su trabajo permitió la formalización de métodos inferenciales que ayudan a generalizar conclusiones a partir de muestras. Estas reglas establecen la estructura de las pruebas de hipótesis y la generación de intervalos de confianza, permitiendo a los científicos tomar decisiones con base en evidencia empírica.</p>
-<p>Fisher, Neyman y Pearson desarrollaron metodologías para derivar conocimiento a partir de datos de manera rigurosa, incorporando conceptos como la probabilidad y el error estadístico. A través de la estadística inferencial, lograron definir un proceso sistemático para probar hipótesis, medir la incertidumbre y proporcionar intervalos de confianza, contribuyendo significativamente a las ciencias experimentales y sociales.</p>
-</section>
-<section id="inferencia-estadística" class="level3" data-number="6.3.2">
-<h3 data-number="6.3.2" class="anchored" data-anchor-id="inferencia-estadística"><span class="header-section-number">6.3.2</span> Inferencia estadística</h3>
-<p>Fisher introdujo conceptos fundamentales como el “p-valor” y la prueba de hipótesis, mientras que Neyman y Pearson formalizaron la teoría de pruebas con su trabajo sobre errores tipo I y II y la formulación de intervalos de confianza.</p>
-<p>La inferencia estadística se basa en la comparación de dos hipótesis. Las hipótesis pertenecen al mundo teórico, son los ladrillos que construyen los modelos científicos. Se comparan doos hipótesis una hipótesis nula, que es imposible de probar, versus una hipótesis alterna, cuya demostracion recae en la evidencia. En general la tarea se trata de decidir si se rechaza o no la hipótesis nula.</p>
-<p>Error tipo I (()): falso positivo. Rechazas la hipótesis nula cuando es verdadera. Concluyes que existe un efecto o una diferencia que realmente no existe.</p>
-<p>Error tipo II (()): falso negativo. No rechazas la hipótesis nula cuando es falsa. No detectas un efecto o una diferencia que realmente existe.</p>
-<p>La inferencia estadística se consolidó rápidamente en diversas áreas científicas, desde la biología y la medicina hasta las ciencias sociales y económicas, transformando la manera en que los investigadores validan teorías y estiman parámetros poblacionales. La inferencia estadística constituye la manera en la que hacemos inducción. Pasando de lo particular a lo general, o een otras palabras, de la muestra a la población.</p>
-</section>
-</section>
-<section id="el-concepto-de-medición" class="level2" data-number="6.4">
-<h2 data-number="6.4" class="anchored" data-anchor-id="el-concepto-de-medición"><span class="header-section-number">6.4</span> El concepto de medición</h2>
-<section id="medición" class="level3" data-number="6.4.1">
-<h3 data-number="6.4.1" class="anchored" data-anchor-id="medición"><span class="header-section-number">6.4.1</span> Medición</h3>
-<p>En todo esto, la definición más difícil es la de medición. Medir constituye en esencia, relacionar lo teórico, los conceptos, las categorías, las características… con la realidad tangible, por medio de valores. Es necesario, para comprender esto, revisar las definiciones previas.</p>
-<p>Norman R. Campbell, 1920 Campbell plantea una definición extraordinariamente temprana y fundamental: “Measurement is the process of assigning numbers to represent qualities.” <span class="citation" data-cites="Campbell">[@Campbell]</span>, <span class="citation" data-cites="N.R">[@N.R.(1920).Physics:TheElements.CambridgeUniversityPress.]</span></p>
-<p>1938 Campbell “Measurement is the assignment of numerals to represent properties of material systems other than number, in virtue of the laws governing these properties.” <span class="citation" data-cites="Campbell">[@Campbell]</span>, <span class="citation" data-cites="N.R">[@N.R.(1938).AnAccountofthePrinciplesofMeasurementandCalculation.Longmans]</span>, <span class="citation" data-cites="GreenandCo">[@GreenandCo.]</span></p>
-<p>El cambio entre números y numerales es lo que le da sentido a una nueva forma de medir. Los números corresponden a variables numéricas, los numerales permiten incluir categorías y otras formas. Esto está más explícito en la definicio´n de stevens</p>
-<p>S. S. Stevens, 1946 “Measurement, in the broadest sense, is defined as the assignment of numerals to objects or events according to rules.” <span class="citation" data-cites="Stevens">[@Stevens]</span>, <span class="citation" data-cites="S.S">[@S.S.(1946).Onthetheoryofscalesofmeasurement.Science]</span>, <span class="citation" data-cites="103">[@103(2684)]</span>, <span class="citation" data-cites="677">[@677–680.https://doi.org/10.1126/science.103.2684.677]</span></p>
-<p>En el lenguaje actual, denominamos valores a lo que en estas definiciones denominan numerales. Una variable puede adquirir diferentes valores en diferentes individuos. De acuerdo a eso, los datos nos muestran los valores que toma una colección de variables en un grupo de individuos.</p>
-<p>Entonces, para el presente manuscrito podemos tomar prestada la definición anterior y modificarla un poco, así: “Medir es asignar valores a carácter+isticas de sujetos, objetos o eventos en concordancia con un marco de referencia.”</p>
-<p>En otro lado tenemos el problema de observar. En general estas definiciones de medición se entienden como producto de la observación directa. Es decir, que los valores de las variables se observan directamente sobre los individuos. Sin embargo, las definiciones presentadas no presentan esta restricción, permitiendo definir medición directa e indirecta.</p>
-<p>Medición direfta, entonces, es la que se produce por medio de la observación directa de las características en los individuos.</p>
-<p>Medición indirecta, es aquella que se produce por medio de laconstrucción de instrumentos que componen distintas medicinoes directas para producir valores que reflejan una característica que difícilmente se puede medir de manera directa.</p>
+<section id="construccion-de-los-intervalos-de-confianza" class="level3" data-number="6.4.2">
+<h3 data-number="6.4.2" class="anchored" data-anchor-id="construccion-de-los-intervalos-de-confianza"><span class="header-section-number">6.4.2</span> Construccion de los intervalos de confianza</h3>
+<p>los intervalos de confianza son una herramienta estadística diseñada para expresar la incertidumbre en torno a una estimación puntual. Un intervalo de confianza proporciona un rango de valores dentro del cual se espera que se encuentre el parámetro poblacional verdadero,</p>
+<p>De esta manera, un intervalo de confianza tiene mayor o menor amplitud dependiendo de el error de estimacioń, que tiene que ver directamente con el tamaño muestral e indirectamente con el diseño muestral. Recordemos que estamos partiendo de diseños muestrales probabilísticos.</p>
+<p>Los conceptos de precisión y exactitud están intrínsecamente relacionados con los intervalos de confianza,</p>
+<p>Un intervalo de confianza nos trae un nuevo problema. A veces el investigador necesita que el intervalo de confianza no contenga valores específicos como el cero o el uno para demostrar su teoría. Es decir, que puede suceder que un intervalo de confianza desmonte una teoría. Esto va a quedar más explícito cuando veamos pruebas de hipótesis.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Imaginemos que estoy hablando de discrimionación en procesos penales, tengo un grupo discriminado A que generalmente le ponen más años por el mismo delito frente ao tro grupo no discriminado B. Y tengo la estadística de diferencia de los promedios, o sea, la resta, promedio de B menos promedio de A. Esta estadística la obtuve de una muestra probabilística. Entonces, para demostrar mi teoría de que hay discriminación penal, tengo que demostrar que el parámetro (no el estimador) es positivo. Es decier, que la diferencia de los promedios es positiva para la poblacióni. Si calculamos un intervalo de confianza y todo el intervalo es mayor a cero, teniendo en cuenta que el parámetro se encuentra en el intervalo, puedo pensar que mi teoría se sostiene. Pero si el intervalo contiene al cero, significa que el parámetro puede ser positivo o negativo o cero. Entonces mi estudio no puede concluir que haya discriminación penal en la población. Es no concluyente.</p>
+</div>
+</div>
+<p>Este razonamiento que nos permite enfrentar una hipótesis a un cálculo con los datos y establecer conexiones que me permiten demostrarlas es el principio actual del conocimiento científico. En ciencias de la salud, ciencias económicas, sociales, humanas, el razonamiento de conectar hipótesis con parámetros y estimadores es el estandar metodológico de investigacioń.</p>
+<p>Pero hay malas noticias. El caracter matemático de los intervalos de confianza tiene un detalle que es neceario estudiar antes de continuar. Debido a sus características matemáticas, los parámetros no son fáciles de localizar. Pueden estar en cuanquier parte de la recra numérica: literalmente en cualquier parte. Aunque no parezca, la probabilidad de que el parámetro se encuentre muy lejos del estimador puede ser muy baja, pero nunca es cero. esto significa que si yo quiero estar 100% seguro de que mi intervalo cubre mi estaimador, debo tener un intervalo gigante, que puede llegar a infinito. Esto no resulta útil.</p>
+<p>Por esta razón, los intervalos de confianza no se calculan con una certeza del 100%. Las fórmulas matemáticas desarrolladas por los expertos y también las herramientas computacionales, han permitido construir intervalos de confianza que, con un un porcentaje de certeza menor al 100%, cubren el parámetro. Estos intervalos pueden tener 90%, 95% incluso 99% de confianza. El estándar en ciancias sociales es 95%.</p>
+<p>Y entonces aquí ocurre algo que sucita controversia: existe la posibilidad de que yo piense que mi intervalo de confianza contiene el parámetro, pero en ralidad no lo hace. Esto sucede el 5% de las veces. Es decir, para un parámetro particular, si tomamos muchas muestras y de cada una de ellas generamos todos intervalos de confianza para este parámetro, el 5% de estos intervalos no contiene el parámetro.</p>
+<p>Aquí estamos siendo muy claros en que el parámetro es fijo y los intervalos de confianza dependen de la meustra. Si realizamos muchas veces muchas muestras, podemos ver muchos intervalos de confianza para el mismo parámetro.</p>
+<p>La construcción de intervalos de confianza puede realizarse de dos maneras. Construcción analítica y construcción computacional. La construcción analítica Utiliza fórmulas y propiedades matemáticas para calcular los intervalos de confianza. Este método es eficiente cuando se cumplen las condiciones necesarias, como la normalidad de los datos. Utiliza técnicas de remuestreo, como el bootstrapping, para estimar la distribución del estimador y generar intervalos de confianza sin necesidad de asumir una distribución específica. En este caso, un computador puede generar muchas muestras a partir de un conjunto de datos y calcular muchas veces el mismo estimador.</p>
+<p>La construcción analítica de los intervalos de confianza presenta pros y contras. <strong>Ventajas</strong>: Menor costo computacional, ya que implica cálculos directos a partir de los datos. Resultados más rápidos si se cumplen los supuestos de normalidad.</p>
+<p>Las Desventajas del uso de intervalos de confianza analiticos se encuentran, entre otras: Dependencia de supuestos que pueden no cumplirse en datos reales. Puede no ser adecuado para distribuciones no estándar o en situaciones de muestras pequeñas.</p>
+<p>La construcción computacional de los intervalos de confianza presenta pros y contras <strong>Ventajas</strong>: Flexible, ya que no depende de supuestos sobre la distribución de los datos. Adecuado para cualquier tipo de muestra y variabilidad en los datos.</p>
+<p>La construcción computacional de los intervalos de confianza presenta *<strong>Desventajas</strong>: Puede ser intensivo en recursos computacionales, especialmente para grandes volúmenes de datos. Mayor tiempo de procesamiento y necesidad de software especializado.</p>
+<p>El <strong>bootstrapping</strong> es un método no paramétrico que se utiliza para estimar la distribución de un estimador y, por ende, sus intervalos de confianza. Este método genera múltiples muestras simuladas (con reemplazo) de la muestra original, permitiendo construir un intervalo de confianza sin depender de la distribución subyacente de los datos.</p>
+<p>Un <strong>intervalo de confianza</strong> es considerado <strong>consistente</strong> si, al aumentar el tamaño de la muestra, la longitud del intervalo tiende a reducirse. Esto indica que la estimación se vuelve más precisa y refleja mejor el parámetro poblacional. En general, tanto los intervalos de confianza analíticos como los computacionales suelen ser consistentes.</p>
 
 
 </section>
@@ -784,13 +950,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../caps/C_04.html" class="pagination-link" aria-label="Un breve ensayo sobre distribuciones">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Un breve ensayo sobre distribuciones</span></span>
+      <a href="../caps/C_04.html" class="pagination-link" aria-label="Muestreo">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Muestreo</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../caps/C_06.html" class="pagination-link" aria-label="Muestreo">
-        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Muestreo</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../caps/C_06.html" class="pagination-link" aria-label="Pruebas de hipótesis">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Pruebas de hipótesis</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

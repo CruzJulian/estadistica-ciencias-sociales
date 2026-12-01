@@ -64,7 +64,8 @@ fn_row_to_qmd <- function(tb_cap){
 
 # lectura -----------------------------------------------------------------
 
-read_excel("libro-estadistica-ciencias-sociales.xlsx", sheet = "contenido") -> tb_contenido
+read_excel("libro-estadistica-ciencias-sociales.xlsx", sheet = "contenido") |> 
+  filter(!(tipo %in% c("ia", "none"))) -> tb_contenido
 
 tb_contenido |> 
   select(modulos, capitulo, seccion) |> 
