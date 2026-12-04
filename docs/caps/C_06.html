@@ -275,8 +275,8 @@ window.Quarto = {
   <li><a href="#pruebas-paramétricas-y-no-paramétricas" id="toc-pruebas-paramétricas-y-no-paramétricas" class="nav-link" data-scroll-target="#pruebas-paramétricas-y-no-paramétricas"><span class="header-section-number">7.4.1</span> Pruebas paramétricas y no paramétricas</a></li>
   <li><a href="#pruebas-paramétricas" id="toc-pruebas-paramétricas" class="nav-link" data-scroll-target="#pruebas-paramétricas"><span class="header-section-number">7.4.2</span> Pruebas paramétricas</a></li>
   <li><a href="#pruebas-no-paramétricas" id="toc-pruebas-no-paramétricas" class="nav-link" data-scroll-target="#pruebas-no-paramétricas"><span class="header-section-number">7.4.3</span> Pruebas no paramétricas</a></li>
-  <li><a href="#criterios-de-selección" id="toc-criterios-de-selección" class="nav-link" data-scroll-target="#criterios-de-selección"><span class="header-section-number">7.4.4</span> Criterios de selección</a></li>
-  <li><a href="#pruebas-analíticas-y-computacionales" id="toc-pruebas-analíticas-y-computacionales" class="nav-link" data-scroll-target="#pruebas-analíticas-y-computacionales"><span class="header-section-number">7.4.5</span> Pruebas analíticas y computacionales</a></li>
+  <li><a href="#pruebas-analíticas-y-computacionales" id="toc-pruebas-analíticas-y-computacionales" class="nav-link" data-scroll-target="#pruebas-analíticas-y-computacionales"><span class="header-section-number">7.4.4</span> Pruebas analíticas y computacionales</a></li>
+  <li><a href="#criterios-de-selección" id="toc-criterios-de-selección" class="nav-link" data-scroll-target="#criterios-de-selección"><span class="header-section-number">7.4.5</span> Criterios de selección</a></li>
   <li><a href="#cuando-usar-cada-tipo-de-prueba" id="toc-cuando-usar-cada-tipo-de-prueba" class="nav-link" data-scroll-target="#cuando-usar-cada-tipo-de-prueba"><span class="header-section-number">7.4.6</span> Cuando usar cada tipo de prueba</a></li>
   </ul></li>
   </ul>
@@ -554,16 +554,35 @@ window.Quarto = {
 </div>
 <p>El tema de los supuestos distribucionales es importante. Si bien, las pruebas paramétricas se comportan mejor cuando los supuestos se cumplen; en el caso de que no se cumplan aplicar pruebas paramétricas puede llevar a un error. La mayoría de modelos de machinelarning son semiparamétricos y directamente no paramétricos.</p>
 </section>
-<section id="criterios-de-selección" class="level3" data-number="7.4.4">
-<h3 data-number="7.4.4" class="anchored" data-anchor-id="criterios-de-selección"><span class="header-section-number">7.4.4</span> Criterios de selección</h3>
+<section id="pruebas-analíticas-y-computacionales" class="level3" data-number="7.4.4">
+<h3 data-number="7.4.4" class="anchored" data-anchor-id="pruebas-analíticas-y-computacionales"><span class="header-section-number">7.4.4</span> Pruebas analíticas y computacionales</h3>
+<p>En el caso de las pruebas de hipótesis analíticas, el estadístico de la prueba tiene unas propiedades matemáticas conocidas. L ciencia estadística han planteado con precisión cuál es su distribución y es posible conocer sus probabilidades.</p>
+<p>A partir de la distribución del estadístico de la prueba es posible calcular matemáticamente la probabilidad de que se encuentre en una región específica. Con esta información es posible rechazar la hipótesis nula cuando el estadístico de la prueba se encuentra muy lejos de donde debería estar.</p>
+<p>En el caso de las pruebas de hipótesis computacionales, la distribución del estadístico de la prueba no es relevante, se puede obtener mediante remuestreo, permutaciones y otros métodos computacionales.</p>
+<p>Por medio de remuestreo, simulación o permutaciones es posible conseguir una muestra aleatoria de los valores del estadístico de la prueba. Con esta muestra de estadísticos es posible construir intervalos de confianza y entender las propiedades distribucionales del estimador. Con esto, usando conteos y frecuencias relativas, establecer la probabilidad de que el estadístico de la prueba se encuentre demasiado lejos de donde debería estar si la hipótesis nula fuera cierta.</p>
+<p>Entendiendo que una muestra aleatoria de una muestra aleatoria es una muestra aleatoria. Por remuestreo entendemos el método que consiste en obtener K muestras aleatorias sin reemplazp de los datos. Esta colección de K muestras cada una se le puede aplicar los procedimientos que se requieran, obteniendo K resultados.</p>
+<p>Entonces, el resultado del remuestreo es el promedio de las K resultados. Así mismo, es posible obtener los percentiles 0,025 y 0,975 para generar un intervalo de confianza del resultado. Este método funciona de manera general para todas las distribuciones, por eso es el favorito para problemas complejos.</p>
+<p>Una permutación consiste en desordenar los datos. La utilñidad de desordenar los datos consiste en que los datos desordenados pueden ser una buena aproximación a un escenario de no diferencia o baja correlación.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Ejemplo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Supongamos que tengo el puntaje de rendimiento académico de los estudiantes de la facultad de ciencias humanas y su nivel socioeconómico bajo, medio y alto. Una permutación consistiría en tomar todos los puntajes de manera conjunta y distribuirlos en los tres niveles aleatoriamente. Al hacer esto, la diferencia en puntaje entre los tres niveles se anula y quedamos en un escenario en donde los tres niveles tienen el mismo desempeño.</p>
+</div>
+</div>
+<p>Al generar K permutaciones es posible obtener K conjuntos de datos que simulan el escenario de no diferencias o no correlaciones. Esto permite obtener los estadísticos correspondientes que se obtendrían en caso de que no hubiera diferencias o correlaciones.</p>
+</section>
+<section id="criterios-de-selección" class="level3" data-number="7.4.5">
+<h3 data-number="7.4.5" class="anchored" data-anchor-id="criterios-de-selección"><span class="header-section-number">7.4.5</span> Criterios de selección</h3>
 <p>Dependiendo de la cantidad de conocimiento que tenemos sobre los datos podemos elegir cuándo aplicar cada tipo de prueba.</p>
 <p><strong>Pruebas paramétricas</strong>: cuando los datos cumplen con los supuestos distribucionales (usualmente normalidad y homogeneidad de varianzas), y se requiere mayor potencia estadística.</p>
 <p><strong>Pruebas no paramétricas</strong>: cuando los datos no cumplen con los supuestos paramétricos o cuando se trabaja con datos ordinales o no numéricos. Son útiles sean analíticas o de simulación estocástica.</p>
-</section>
-<section id="pruebas-analíticas-y-computacionales" class="level3" data-number="7.4.5">
-<h3 data-number="7.4.5" class="anchored" data-anchor-id="pruebas-analíticas-y-computacionales"><span class="header-section-number">7.4.5</span> Pruebas analíticas y computacionales</h3>
-<p>En el caso de las pruebas de hipótesis analíticas, el estadístico de la prueba tiene unas propiedades matemáticas conocidas. Las investigaciones han planteado con precisión cuál es su distribución y es posible conocer sus probabilidades.</p>
-<p>En el caso de las pruebas de hipótesis computacionales, la distribución del estadístico de la prueba no es relevante, se puede obtener mediante remuestreo, permutaciones y otros métodos computacionales.</p>
 </section>
 <section id="cuando-usar-cada-tipo-de-prueba" class="level3" data-number="7.4.6">
 <h3 data-number="7.4.6" class="anchored" data-anchor-id="cuando-usar-cada-tipo-de-prueba"><span class="header-section-number">7.4.6</span> Cuando usar cada tipo de prueba</h3>

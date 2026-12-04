@@ -346,6 +346,42 @@ El tema de los supuestos distribucionales es importante. Si bien, las pruebas pa
 
 
 
+### Pruebas analíticas y computacionales
+
+
+En el caso de las pruebas de hipótesis analíticas, el estadístico de la prueba tiene unas propiedades matemáticas conocidas. L ciencia estadística han planteado con precisión cuál es su distribución y es posible conocer sus probabilidades. 
+
+
+A partir de la distribución del estadístico de la prueba es posible calcular matemáticamente la probabilidad de que se encuentre en una región específica. Con esta información es posible rechazar la hipótesis nula cuando el estadístico de la prueba se encuentra muy lejos de donde debería estar. 
+
+
+En el caso de las pruebas de hipótesis computacionales, la distribución del estadístico de la prueba no es relevante, se puede obtener mediante remuestreo, permutaciones y otros métodos computacionales. 
+
+
+Por medio de remuestreo, simulación o permutaciones es posible conseguir una muestra aleatoria de los valores del estadístico de la prueba. Con esta muestra de estadísticos es posible construir intervalos de confianza y entender las propiedades distribucionales del estimador. Con esto, usando conteos y frecuencias relativas, establecer la probabilidad de que el estadístico de la prueba se encuentre demasiado lejos de donde debería estar si la hipótesis nula fuera cierta. 
+
+
+Entendiendo que una muestra aleatoria de una muestra aleatoria es una muestra aleatoria. Por remuestreo entendemos el método que consiste en obtener K muestras aleatorias sin reemplazp de los datos. Esta colección de K muestras cada una se le puede aplicar los procedimientos que se requieran, obteniendo K resultados. 
+
+
+Entonces, el resultado del remuestreo es el promedio de las K resultados. Así mismo, es posible obtener los percentiles 0,025 y 0,975 para generar un intervalo de confianza del resultado. Este método funciona de manera general para todas las distribuciones, por eso es el favorito para problemas complejos. 
+
+
+Una permutación consiste en desordenar los datos. La utilñidad de desordenar los datos consiste en que los datos desordenados pueden ser una buena aproximación a un escenario de no diferencia o baja correlación. 
+
+
+::: {.callout-tip}
+## Ejemplo
+
+Supongamos que tengo el puntaje de rendimiento académico de los estudiantes de la facultad de ciencias humanas y su nivel socioeconómico bajo, medio y alto. Una permutación consistiría en tomar todos los puntajes de manera conjunta y distribuirlos en los tres niveles aleatoriamente. Al hacer esto, la diferencia en puntaje entre los tres niveles se anula y quedamos en un escenario en donde los tres niveles tienen el mismo desempeño.
+
+:::
+
+
+Al generar K permutaciones es posible obtener K conjuntos de datos que simulan el escenario de no diferencias o no correlaciones. Esto permite obtener los estadísticos correspondientes que se obtendrían en caso de que no hubiera diferencias o correlaciones. 
+
+
+
 ### Criterios de selección
 
 
@@ -356,16 +392,6 @@ Dependiendo de la cantidad de conocimiento que tenemos sobre los datos podemos e
 
 
 **Pruebas no paramétricas**: cuando los datos no cumplen con los supuestos paramétricos o cuando se trabaja con datos ordinales o no numéricos. Son útiles sean analíticas o de simulación estocástica. 
-
-
-
-### Pruebas analíticas y computacionales
-
-
-En el caso de las pruebas de hipótesis analíticas, el estadístico de la prueba tiene unas propiedades matemáticas conocidas. Las investigaciones han planteado con precisión cuál es su distribución y es posible conocer sus probabilidades. 
-
-
-En el caso de las pruebas de hipótesis computacionales, la distribución del estadístico de la prueba no es relevante, se puede obtener mediante remuestreo, permutaciones y otros métodos computacionales. 
 
 
 

@@ -47,6 +47,24 @@ Una tabla de conteos muestra los siguientes datos de inciendios: Bogotá 200, Me
 
 
 
+### Moda
+
+
+La **moda** es la categoría con mayor frecuencia en un conjunto de datos y representa el valor más común o frecuente. Esta medida es particularmente útil en estudios sociales cuando se analizan características como la ocupación, el nivel de estudios o las opiniones sobre políticas públicas. La moda permite identificar tendencias dominantes o respuestas mayoritarias en la población estudiada. 
+
+
+::: {.callout-tip}
+## Ejemplo
+
+Imaginemos un estudio que investiga la ocupación principal de los trabajadores en una ciudad. Si los datos muestran que, de 1,000 encuestados, 450 trabajan en el sector servicios, 300 en el sector manufacturero y 250 en el sector tecnológico. En este caso la moda es "Sector servicios" Este dato resalta que la ocupación predominante en la muestra es el sector servicios, una observación relevante para estudios de desarrollo económico y planificación urbana.
+
+:::
+
+
+Es eveidente que se puede obtener la moda aobre variables categóricas que provienen de variables numéricas. Esta moda nos muestra cuál de los intervalos presenta más casos. Sin embargo, depende mucho del proceso de discrretización que se sigue. Umbrales distintos conducen a modas diferentes. En consecuencia, no resulta una estimación estable. 
+
+
+
 ### Proporción
 
 
@@ -97,24 +115,6 @@ Supongamos que en una encuesta sobre el uso de redes sociales, se encontró que 
 
 
 Las proporciones suelen presentarse en porcentajes. Un **porcentaje** es una forma de expresar una fracción o proporción sobre un total de 100, facilitando la comparación y comprensión de datos en contextos variados. Se utiliza ampliamente en estadísticas, finanzas y análisis cuantitativo para representar partes de un todo. La palabra "porcentaje" proviene del latín "per centum," que significa "por cada cien." Su uso se remonta a la antigua Roma, donde los comerciantes y cobradores de impuestos empleaban fracciones y cálculos semejantes al porcentaje moderno para facilitar transacciones y registros contables. A lo largo de los siglos, el concepto se perfeccionó, especialmente durante el Renacimiento, con la expansión del comercio y la necesidad de representar proporciones de forma estandarizada, llevando al símbolo "%" que hoy es universal. 
-
-
-
-### Moda
-
-
-La **moda** es la categoría con mayor frecuencia en un conjunto de datos y representa el valor más común o frecuente. Esta medida es particularmente útil en estudios sociales cuando se analizan características como la ocupación, el nivel de estudios o las opiniones sobre políticas públicas. La moda permite identificar tendencias dominantes o respuestas mayoritarias en la población estudiada. 
-
-
-::: {.callout-tip}
-## Ejemplo
-
-Imaginemos un estudio que investiga la ocupación principal de los trabajadores en una ciudad. Si los datos muestran que, de 1,000 encuestados, 450 trabajan en el sector servicios, 300 en el sector manufacturero y 250 en el sector tecnológico. En este caso la moda es "Sector servicios" Este dato resalta que la ocupación predominante en la muestra es el sector servicios, una observación relevante para estudios de desarrollo económico y planificación urbana.
-
-:::
-
-
-Es eveidente que se puede obtener la moda aobre variables categóricas que provienen de variables numéricas. Esta moda nos muestra cuál de los intervalos presenta más casos. Sin embargo, depende mucho del proceso de discrretización que se sigue. Umbrales distintos conducen a modas diferentes. En consecuencia, no resulta una estimación estable. 
 
 
 
@@ -203,6 +203,12 @@ Recordemos que la hipótesis nula es indemostrable, consiste en que el valor pob
 ### Prueba de dos proporciones
 
 
+Al revisar dos proporciones estamos comparando la presencia o ausencia de una característica en dos conjuntos de individuos. Esto puede ser visto como una comparación entre dos realidades o como un nivel de asociación entre dos variables binarias, la primera nos dice qué población tiene cada persona y la segunda es la variable que nos interesa. 
+
+
+Por esta razón, vamos a tocar este tema en este momento y también en el contexto de correlaciones y asociaciones bivariadas. Ya que la comparación de proporciones entre dos poblaciones se ve como una comparación y al mismo tiempo una correlación 
+
+
 En una distribución Bernoulli($\pi$), sean dos muestras $X = \{X_1, ... , X_n\}$ y $Y = \{Y_1, ... , Y_n\}$, especificamos las hipótesis 
 
 
@@ -233,21 +239,21 @@ Usualmente sucede que las encuestas electorales muestran los procentajes de voto
 ### Pruebas de permutaciones con proporciones
 
 
-NA 
+Si queremos encontrar diferencias en la proporción entre dos grupos, podemos usar pruebas de permutaciones, es decir, desordenar los datos. Para esto tomamos los datos originales y los volvemos a repartir aleatoriamente entre los dos grupos, tratando de conservar el tamaño de cada grupo. 
 
 
-NA 
+Al realizar K permutaciones es posible obtener K estimaciones de $\pi$ diferentes, en un escenario donde la probabilidad es la misma. 
 
 
 ::: {.callout-tip}
 ## Ejemplo
 
-NA
+Hay dos comunidades diferentes, una de ellas es vecina de actividades de minería y la otra no. Los activistas dicen que hay plomo en el agua. Entonces recolectan 100 muestras de agua de las fuentes de ambas comunidades. Al realizar las mediciones de mercurio el porcentaje de muestras con mercurio es. con minería 30% sin minería 15%. Para saber si esta diferencia es significativa realizan una prueba de permutaciones. Cada permutación consiste en reasignar los valores de mercurio y no mercurio aleatoriamente a los casos de minería y no minería, obteniendo luego un estadístico de diferencia entre las dos proporciones. Toman 1000 permutaciones, utilizando en cada iteración el estadístico chi-cuadrado de comparación de proporciones para medir la discrepancia global entre los dos grupos, obteniendo un valor observado de 2.20 frente a un intervalo de aceptación bajo la hipótesis nula que va desde 0 hasta 3.47 al 95 % de confianza, y un valor p empírico de 0.0973.
 
 :::
 
 
-NA 
+Las pruebas de hipótesis que se realizan por permutaciones tienen la posibilidad de incorporar detalles que las pruebas generales no. Imcluir más de dos grupos o relacionar proporciones con variables numéricas. Son una alternativa importante a las pruebas tradicionales. 
 
 
 
